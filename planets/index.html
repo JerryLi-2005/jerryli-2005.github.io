@@ -1,0 +1,1703 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="form-action 'none'; base-uri 'none'"
+    />
+    <title>Little Planets OS</title>
+    <style>:root {
+  --ink: #3d3328;
+  --muted: #77654f;
+  --paper: #fbf1d8;
+  --line: rgba(95, 76, 52, 0.32);
+  --panel: rgba(255, 248, 230, 0.78);
+  --panel-strong: rgba(255, 247, 224, 0.94);
+  --gold: #d5a93d;
+  --rose: #c94e42;
+  --green: #779d73;
+  --blue: #7faabd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #ede1c3;
+  color: var(--ink);
+  font-family: 'Georgia', 'Times New Roman', 'Microsoft YaHei', serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  width: min(100vw, 177.7778vh);
+  height: min(56.25vw, 100vh);
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(255, 248, 232, 0.38), rgba(255, 243, 213, 0.25)),
+    url('./assets/universe-bg.webp') center / cover no-repeat;
+  box-shadow: 0 24px 90px rgba(52, 39, 22, 0.28);
+}
+
+#universe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.topbar {
+  top: 5.2%;
+  left: 5.4%;
+  right: 5.4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.time-block {
+  transform: translateY(0.45rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: clamp(0.72rem, 1.05vw, 1rem);
+  letter-spacing: 0;
+}
+
+#dateLabel {
+  line-height: 1;
+}
+
+#clockLabel {
+  display: block;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings:
+    'tnum' 1,
+    'lnum' 1;
+  letter-spacing: 0.01em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.7vw, 3.1rem);
+  line-height: 1;
+  font-weight: 600;
+}
+
+.status {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: clamp(0.72rem, 1vw, 0.95rem);
+}
+
+.status span,
+.timeline-panel,
+.scene-switcher,
+.tools button {
+  border: 1px solid rgba(93, 74, 50, 0.2);
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+}
+
+.status span {
+  padding: 0.45rem 0.72rem;
+  border-radius: 999px;
+}
+
+.tools {
+  position: absolute;
+  z-index: 4;
+  top: 22%;
+  right: 4.7%;
+  display: grid;
+  gap: 0.58rem;
+}
+
+.tools button {
+  width: 3.05rem;
+  height: 3.05rem;
+  border-radius: 50%;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.tools button:hover {
+  transform: scale(1.06);
+  background: rgba(255, 247, 224, 0.96);
+}
+
+.timeline-panel {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 5.6%;
+  width: min(82%, 58rem);
+  transform: translateX(-50%);
+  padding: 0.95rem 1.15rem 0.85rem;
+  border-radius: 1.05rem;
+  box-shadow: 0 18px 50px rgba(70, 50, 22, 0.12);
+}
+
+.time-copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+#timeName {
+  color: var(--ink);
+  font-size: clamp(1rem, 1.35vw, 1.32rem);
+  font-weight: 600;
+}
+
+#timeDescription {
+  color: var(--muted);
+  font-size: clamp(0.72rem, 0.92vw, 0.9rem);
+  text-align: right;
+}
+
+input[type='range'] {
+  width: 100%;
+  appearance: none;
+  height: 1.55rem;
+  background: transparent;
+  cursor: grab;
+}
+
+input[type='range']:active {
+  cursor: grabbing;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 0.22rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(94, 74, 51, 0.25), rgba(205, 158, 54, 0.65));
+}
+
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.38rem;
+  height: 1.38rem;
+  margin-top: -0.58rem;
+  border: 2px solid rgba(79, 62, 41, 0.72);
+  border-radius: 50%;
+  background: #f6df8a;
+  box-shadow: 0 5px 18px rgba(80, 60, 32, 0.22);
+}
+
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: clamp(0.62rem, 0.78vw, 0.78rem);
+  margin-top: 0.1rem;
+}
+
+.ticks span {
+  position: relative;
+  min-width: 4.2rem;
+  text-align: center;
+}
+
+.ticks span::before {
+  content: '';
+  position: absolute;
+  top: -1.22rem;
+  left: 50%;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: rgba(83, 65, 42, 0.34);
+}
+
+.detail,
+.note-composer,
+.feature-panel,
+.meeting-panel,
+.image-preview {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 5%;
+  background: rgba(54, 42, 25, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.detail.is-open,
+.note-composer.is-open,
+.feature-panel.is-open,
+.meeting-panel.is-open,
+.image-preview.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.image-preview {
+  z-index: 35;
+  background: rgba(54, 42, 25, 0.34);
+}
+
+.image-preview img {
+  max-width: min(20rem, 58%);
+  max-height: 78%;
+  border-radius: 0.62rem;
+  box-shadow: 0 26px 70px rgba(36, 26, 12, 0.34);
+  background: rgba(255, 248, 230, 0.86);
+}
+
+.image-preview .is-hidden {
+  display: none;
+}
+
+.preview-card {
+  position: relative;
+  width: min(20rem, 58%);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.62rem;
+  box-shadow: 0 26px 70px rgba(36, 26, 12, 0.34);
+  background: rgba(255, 248, 230, 0.86);
+}
+
+.preview-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.preview-card-text {
+  position: absolute;
+  left: 17%;
+  right: 17%;
+  top: 14%;
+  min-height: 36%;
+  display: grid;
+  place-content: center;
+  gap: 0.24rem;
+  padding: 0.7rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 250, 232, 0.72);
+  color: var(--ink);
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(1rem, 2.15vw, 1.9rem);
+  line-height: 1.08;
+}
+
+.detail-card,
+.note-card,
+.feature-card,
+.meeting-card {
+  position: relative;
+  width: min(78rem, 88%);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(86, 66, 42, 0.22);
+  border-radius: 1.2rem;
+  background: var(--panel-strong);
+  box-shadow: 0 32px 90px rgba(46, 34, 17, 0.32);
+  transform: scale(0.94) translateY(1rem);
+  transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.detail.is-open .detail-card,
+.note-composer.is-open .note-card,
+.feature-panel.is-open .feature-card,
+.meeting-panel.is-open .meeting-card {
+  transform: scale(1) translateY(0);
+}
+
+.detail-card img,
+.feature-card > img,
+.meeting-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.note-card {
+  width: min(56rem, 90%);
+  aspect-ratio: 4 / 3;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  overflow: visible;
+}
+
+.note-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 42px rgba(53, 38, 16, 0.24));
+}
+
+.feature-card {
+  width: min(62rem, 88%);
+  aspect-ratio: 4 / 3;
+  border-radius: 1rem;
+}
+
+.feature-card > img {
+  object-fit: cover;
+}
+
+.feature-content {
+  position: absolute;
+  inset: 12% 12% 11% 12%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  color: var(--ink);
+}
+
+.feature-content.is-interest-mode {
+  inset: 0;
+  padding: 12% 12% 11% 12%;
+}
+
+.feature-content.is-interest-mode h2,
+.feature-content.is-interest-mode p,
+.feature-content.is-interest-mode .feature-result {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.feature-content h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 2rem);
+}
+
+.feature-content p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.meeting-card {
+  width: min(76rem, 92%);
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+}
+
+.meeting-card > img {
+  object-fit: cover;
+}
+
+.meeting-content {
+  position: absolute;
+  inset: 7% 7% 6%;
+  color: var(--ink);
+}
+
+.meeting-content .eyebrow {
+  margin: 0 0 0.1rem;
+  color: var(--muted);
+  font-size: clamp(0.8rem, 1vw, 1.05rem);
+}
+
+.meeting-content h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 2.1rem);
+}
+
+.meeting-content > p:not(.eyebrow) {
+  max-width: 14rem;
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+.meeting-board {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: min(31rem, 52vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1.4px dashed rgba(86, 66, 42, 0.34);
+  border-radius: 50%;
+  background: rgba(255, 250, 232, 0.16);
+}
+
+.meeting-board::before,
+.meeting-board::after {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border: 1px dashed rgba(86, 66, 42, 0.18);
+  border-radius: 50%;
+}
+
+.meeting-board::after {
+  inset: 30%;
+}
+
+.meeting-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7.8rem;
+  height: 7.8rem;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(91, 72, 41, 0.22);
+  border-radius: 50%;
+  background: rgba(248, 226, 153, 0.8);
+  box-shadow:
+    inset 0 0 22px rgba(113, 83, 36, 0.12),
+    0 14px 34px rgba(48, 34, 13, 0.12);
+  font-weight: 700;
+  z-index: 2;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.meeting-center:hover {
+  background: rgba(249, 226, 143, 0.92);
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+.meeting-seat {
+  position: absolute;
+  z-index: 3;
+  width: 4.7rem;
+  height: 4.7rem;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(80, 64, 43, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 250, 232, 0.48);
+}
+
+.meeting-seat.is-filled {
+  border-style: solid;
+  background: rgba(255, 247, 216, 0.7);
+}
+
+.meeting-seat:nth-child(1) {
+  left: 50%;
+  top: 5%;
+}
+
+.meeting-seat:nth-child(2) {
+  left: 86%;
+  top: 28%;
+}
+
+.meeting-seat:nth-child(3) {
+  left: 82%;
+  top: 72%;
+}
+
+.meeting-seat:nth-child(4) {
+  left: 50%;
+  top: 95%;
+}
+
+.meeting-seat:nth-child(5) {
+  left: 18%;
+  top: 72%;
+}
+
+.meeting-seat:nth-child(6) {
+  left: 14%;
+  top: 28%;
+}
+
+.meeting-tray {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  max-width: 48rem;
+  max-height: 7.8rem;
+  overflow: auto;
+  padding-right: 0.4rem;
+}
+
+.meeting-planet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-width: 6.6rem;
+  padding: 0.34rem 0.5rem;
+  border: 1px solid rgba(86, 66, 42, 0.2);
+  border-radius: 0.62rem;
+  background: rgba(255, 250, 232, 0.78);
+  box-shadow: 0 8px 18px rgba(59, 41, 15, 0.12);
+  cursor: grab;
+  user-select: none;
+}
+
+.meeting-planet:active {
+  cursor: grabbing;
+}
+
+.meeting-planet img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.meeting-planet span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.meeting-seat .meeting-planet {
+  min-width: 0;
+  width: 4.15rem;
+  height: 4.15rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: 0.2rem;
+  border-radius: 50%;
+  cursor: grab;
+}
+
+.meeting-seat .meeting-planet img {
+  width: 2.55rem;
+  height: 2.55rem;
+}
+
+.meeting-seat .meeting-planet span {
+  max-width: 3.6rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.52rem;
+}
+
+.meeting-summary {
+  position: absolute;
+  right: 0;
+  bottom: 0.15rem;
+  max-width: 18rem;
+  padding: 0.48rem 0.7rem;
+  border: 1px solid rgba(86, 66, 42, 0.16);
+  border-radius: 0.5rem;
+  background: rgba(255, 250, 232, 0.68);
+  color: var(--muted);
+  text-align: right;
+}
+
+.feature-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  align-items: center;
+}
+
+.feature-content.is-interest-mode .feature-stage {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  pointer-events: none;
+}
+
+.interest-deck {
+  position: relative;
+  height: 100%;
+  min-height: 18rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.feature-content.is-interest-mode .interest-deck {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.interest-card {
+  position: relative;
+  width: min(19rem, 64%);
+  aspect-ratio: 3 / 4;
+  border: 1px solid rgba(87, 67, 42, 0.24);
+  border-radius: 0.72rem;
+  overflow: hidden;
+  background: rgba(255, 250, 232, 0.9);
+  box-shadow: 0 18px 38px rgba(68, 46, 20, 0.18);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition:
+    transform 220ms ease,
+    opacity 220ms ease,
+    box-shadow 180ms ease;
+}
+
+.feature-content.is-interest-mode .interest-card {
+  z-index: 30;
+  pointer-events: auto;
+  margin-top: 10rem;
+}
+
+.interest-card.is-dragging {
+  cursor: grabbing;
+  transition: box-shadow 180ms ease;
+  box-shadow: 0 24px 48px rgba(68, 46, 20, 0.24);
+}
+
+.interest-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.interest-copy {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 7%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(86, 66, 42, 0.14);
+  border-radius: 0.42rem;
+  background: rgba(255, 250, 232, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.interest-copy strong {
+  display: block;
+  margin-bottom: 0.32rem;
+  font-size: clamp(1rem, 1.45vw, 1.35rem);
+}
+
+.interest-copy span {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(0.62rem, 0.78vw, 0.82rem);
+  line-height: 1.34;
+}
+
+.swipe-hint {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  padding: 0.42rem 0.72rem;
+  border: 1px dashed rgba(86, 66, 42, 0.26);
+  border-radius: 999px;
+  color: rgba(89, 75, 55, 0.56);
+  background: rgba(255, 250, 232, 0.54);
+  pointer-events: none;
+}
+
+.swipe-hint.left {
+  left: 10%;
+}
+
+.swipe-hint.right {
+  right: 10%;
+}
+
+.interest-card[data-swipe='like'] {
+  outline: 3px solid rgba(112, 159, 99, 0.52);
+}
+
+.interest-card[data-swipe='pass'] {
+  outline: 3px solid rgba(188, 91, 78, 0.44);
+}
+
+.match-card {
+  justify-self: center;
+  width: min(26rem, 82%);
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.4rem;
+  border: 1px solid rgba(87, 67, 42, 0.22);
+  border-radius: 0.56rem;
+  background: rgba(255, 250, 232, 0.86);
+  box-shadow: 0 16px 34px rgba(68, 46, 20, 0.14);
+}
+
+.match-card strong {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+}
+
+.match-card span {
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+.feature-actions,
+.feature-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.feature-actions button,
+.feature-options button {
+  border: 1px solid rgba(86, 66, 42, 0.22);
+  border-radius: 999px;
+  padding: 0.48rem 0.75rem;
+  background: rgba(242, 221, 151, 0.78);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.feature-options button.is-selected {
+  background: rgba(145, 177, 119, 0.72);
+}
+
+.plan-form {
+  width: min(28rem, 86%);
+  justify-self: center;
+  display: grid;
+  gap: 0.62rem;
+  padding: 1rem;
+  border: 1px solid rgba(87, 67, 42, 0.2);
+  border-radius: 0.58rem;
+  background: rgba(255, 250, 232, 0.78);
+  box-shadow: 0 16px 34px rgba(68, 46, 20, 0.12);
+}
+
+.plan-form label {
+  display: grid;
+  gap: 0.22rem;
+  color: var(--muted);
+  font-size: clamp(0.62rem, 0.76vw, 0.82rem);
+}
+
+.plan-form input {
+  width: 100%;
+  border: 1px solid rgba(86, 66, 42, 0.2);
+  border-radius: 0.32rem;
+  padding: 0.48rem 0.58rem;
+  background: rgba(255, 255, 255, 0.52);
+  color: var(--ink);
+}
+
+.plan-form button {
+  justify-self: end;
+  border: 1px solid rgba(86, 66, 42, 0.22);
+  border-radius: 999px;
+  padding: 0.48rem 0.75rem;
+  background: rgba(242, 221, 151, 0.78);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.checkin-card-picker {
+  width: min(30rem, 88%);
+  justify-self: center;
+  display: grid;
+  grid-template-columns: 7.2rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid rgba(87, 67, 42, 0.18);
+  border-radius: 0.58rem;
+  background: rgba(255, 250, 232, 0.74);
+  box-shadow: 0 16px 34px rgba(68, 46, 20, 0.1);
+}
+
+.checkin-card-preview {
+  width: 7.2rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.44rem;
+  box-shadow: 0 12px 24px rgba(68, 46, 20, 0.16);
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.checkin-card-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.checkin-controls {
+  display: grid;
+  gap: 0.72rem;
+}
+
+.custom-checkin {
+  display: grid;
+  gap: 0.28rem;
+  color: var(--muted);
+  font-size: clamp(0.62rem, 0.76vw, 0.82rem);
+}
+
+.custom-checkin textarea {
+  width: 100%;
+  min-height: 4.2rem;
+  resize: none;
+  border: 1px solid rgba(86, 66, 42, 0.2);
+  border-radius: 0.36rem;
+  padding: 0.5rem 0.58rem;
+  background: rgba(255, 255, 255, 0.54);
+  color: var(--ink);
+}
+
+.feature-result {
+  min-height: 1.4rem;
+  color: var(--ink);
+}
+
+.note-content {
+  position: absolute;
+  inset: 18% 18% 17% 18%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.note-content h2 {
+  margin: 0 0 0.28rem;
+  font-size: clamp(0.82rem, 1.18vw, 1.22rem);
+  line-height: 1.08;
+}
+
+.chat-log {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.08rem 0.25rem 0.35rem 0.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.note-back {
+  left: 1rem;
+  right: auto;
+  font-size: 1.65rem;
+}
+
+.note-back.is-hidden {
+  display: none;
+}
+
+.bubble {
+  max-width: 68%;
+  padding: 0.36rem 0.5rem;
+  border: 1px solid rgba(90, 68, 43, 0.18);
+  border-radius: 0.42rem;
+  color: var(--ink);
+  background: rgba(255, 249, 230, 0.62);
+  line-height: 1.38;
+  font-size: clamp(0.62rem, 0.72vw, 0.76rem);
+}
+
+.mail-item {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid rgba(90, 68, 43, 0.16);
+  border-radius: 0.16rem;
+  padding: 0.44rem 0.55rem;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ink);
+}
+
+.note-content .mail-item {
+  border-radius: 0.16rem;
+}
+
+.mail-item.is-unread::before {
+  content: '';
+  position: absolute;
+  top: 0.34rem;
+  left: 0.34rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #c94d3d;
+  box-shadow: 0 0 0 2px rgba(255, 248, 229, 0.8);
+}
+
+.mail-item.is-unread strong,
+.mail-item.is-unread span,
+.mail-item.is-unread p {
+  padding-left: 0.72rem;
+}
+
+.mail-item:hover {
+  background: rgba(242, 221, 151, 0.58);
+}
+
+.mail-item strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.mail-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.mail-item p {
+  margin: 0.22rem 0 0;
+  font-size: clamp(0.6rem, 0.72vw, 0.76rem);
+  line-height: 1.28;
+}
+
+.bubble.me {
+  align-self: flex-end;
+  border-radius: 0.54rem;
+  background: rgba(242, 221, 151, 0.74);
+}
+
+.bubble.plan-bubble {
+  max-width: min(25rem, 88%);
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.bubble.greeting-bubble {
+  width: 13.2rem;
+  max-width: 13.2rem;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.greeting-invite-card .plan-invite-copy {
+  padding-bottom: 0.58rem;
+}
+
+.bubble.planet {
+  align-self: flex-start;
+  border-radius: 0.28rem;
+  background: rgba(255, 255, 255, 0.46);
+}
+
+.bubble.system {
+  align-self: center;
+  max-width: 78%;
+  padding: 0.22rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(111, 101, 85, 0.14);
+  color: rgba(90, 78, 63, 0.72);
+  text-align: center;
+  font-size: clamp(0.56rem, 0.64vw, 0.68rem);
+}
+
+.bubble .meta {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--muted);
+  font-size: 0.72em;
+}
+
+.plan-bubble .meta {
+  padding: 0 0.2rem;
+}
+
+.greeting-bubble .meta {
+  padding: 0 0.2rem;
+}
+
+.greeting-card-message {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0.52rem;
+  align-items: center;
+  width: 100%;
+  min-height: 5.2rem;
+  padding: 0.58rem 0.62rem;
+  overflow: hidden;
+  border: 1px solid rgba(86, 66, 42, 0.16);
+  border-radius: 0.56rem;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 30px rgba(61, 45, 22, 0.12);
+  cursor: zoom-in;
+  color: var(--ink);
+  text-align: left;
+}
+
+.note-content .greeting-card-message {
+  width: 13.2rem !important;
+  max-width: 13.2rem !important;
+  min-height: 5.35rem !important;
+  display: grid !important;
+  grid-template-columns: 3.2rem 1fr !important;
+  gap: 0.52rem !important;
+  align-items: center !important;
+  padding: 0.58rem 0.62rem !important;
+  border-radius: 0.56rem !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  text-align: left !important;
+}
+
+.greeting-thumb {
+  grid-row: span 2;
+  display: block;
+  width: 3.2rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 0.38rem;
+  background: rgba(242, 221, 151, 0.3);
+}
+
+.note-content .greeting-thumb {
+  width: 3.2rem !important;
+  height: 4.26rem !important;
+}
+
+.greeting-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.note-content .greeting-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.greeting-card-copy {
+  display: grid;
+  gap: 0.22rem;
+  align-self: end;
+}
+
+.greeting-card-copy strong {
+  font-size: clamp(0.72rem, 0.88vw, 0.88rem);
+}
+
+.greeting-card-copy span {
+  color: var(--muted);
+  font-size: clamp(0.58rem, 0.72vw, 0.72rem);
+}
+
+.greeting-open {
+  justify-self: start;
+  align-self: start;
+  border-radius: 0.36rem;
+  padding: 0.24rem 0.44rem;
+  background: rgba(245, 226, 161, 0.56);
+  color: rgba(88, 75, 55, 0.76);
+  font-size: clamp(0.56rem, 0.66vw, 0.68rem);
+}
+
+.plan-invite-card {
+  overflow: hidden;
+  border: 1px solid rgba(86, 66, 42, 0.16);
+  border-radius: 0.62rem;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 30px rgba(61, 45, 22, 0.12);
+}
+
+.plan-invite-copy {
+  padding: 0.72rem 0.82rem 0.68rem;
+}
+
+.plan-invite-copy strong {
+  display: block;
+  margin-bottom: 0.32rem;
+  font-size: clamp(0.86rem, 1vw, 1.02rem);
+}
+
+.plan-invite-copy > span {
+  display: block;
+  margin-bottom: 0.52rem;
+  color: var(--ink);
+  font-size: clamp(0.78rem, 0.94vw, 0.96rem);
+}
+
+.plan-invite-card dl {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.plan-invite-card dl div {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  gap: 0.45rem;
+}
+
+.plan-invite-card dt {
+  color: var(--muted);
+}
+
+.plan-invite-card dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.plan-invite-card button {
+  width: calc(100% - 1.64rem);
+  margin: 0 0.82rem 0.78rem;
+  border: 0;
+  border-radius: 0.42rem;
+  padding: 0.48rem 0.7rem;
+  background: rgba(245, 226, 161, 0.56);
+  color: rgba(88, 75, 55, 0.72);
+  cursor: pointer;
+}
+
+.plan-invite-card button.is-waiting {
+  cursor: default;
+}
+
+.plan-invite-card button.is-confirmed {
+  background: rgba(145, 177, 119, 0.32);
+  color: rgba(69, 95, 63, 0.8);
+  cursor: default;
+}
+
+.chat-input {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.note-content textarea {
+  width: 100%;
+  min-height: 2.25rem;
+  resize: none;
+  border: 1px solid rgba(90, 68, 43, 0.22);
+  border-radius: 0.55rem;
+  padding: 0.48rem;
+  background: rgba(255, 249, 230, 0.55);
+  color: var(--ink);
+  outline: none;
+  line-height: 1.5;
+  font-size: clamp(0.62rem, 0.72vw, 0.78rem);
+}
+
+.note-content button {
+  border: 1px solid rgba(86, 66, 42, 0.2);
+  border-radius: 999px;
+  padding: 0.36rem 0.74rem;
+  background: rgba(242, 221, 151, 0.76);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: clamp(0.64rem, 0.75vw, 0.82rem);
+}
+
+.note-composer.mailbox-list .chat-input {
+  display: none;
+}
+
+.detail-copy {
+  position: absolute;
+  left: 6%;
+  top: 8%;
+  width: min(26rem, 44%);
+  padding: 1.1rem 1.2rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 248, 230, 0.78);
+  border: 1px solid rgba(86, 66, 42, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+.detail-mailbox {
+  position: absolute;
+  z-index: 2;
+  right: 18.3%;
+  bottom: 34.5%;
+  width: clamp(4.2rem, 8.2vw, 8rem);
+  height: clamp(4.5rem, 9vw, 8.8rem);
+  border: 0;
+  border-radius: 0.9rem;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.detail-mailbox:hover {
+  transform: scale(1.04);
+  outline: 2px solid rgba(211, 164, 61, 0.45);
+  outline-offset: 4px;
+}
+
+.detail-mailbox.is-hidden {
+  display: none;
+}
+
+.detail-copy h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.5rem, 2.35vw, 2.6rem);
+}
+
+.detail-copy p:not(.eyebrow) {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.detail-actions button {
+  position: relative;
+  border: 1px solid rgba(86, 66, 42, 0.2);
+  border-radius: 999px;
+  padding: 0.55rem 0.75rem;
+  background: rgba(242, 221, 151, 0.62);
+  color: var(--ink);
+}
+
+.close {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  right: 1rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(86, 66, 42, 0.22);
+  border-radius: 50%;
+  background: rgba(255, 248, 230, 0.84);
+  color: var(--ink);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.detail-actions button.is-hidden {
+  display: none;
+}
+
+.detail-actions button.has-unread::before {
+  content: '';
+  position: absolute;
+  top: 0.28rem;
+  left: 0.34rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #c94d3d;
+  box-shadow: 0 0 0 2px rgba(255, 248, 229, 0.88);
+}
+
+/* Embedded portfolio and standalone touch layouts */
+html {
+  font-size: min(16px, 1.14vw, 2.03vh);
+}
+#visit {
+  position: absolute;
+  z-index: 5;
+  top: 12.5%;
+  right: 5.4%;
+  max-width: 15rem;
+  font: inherit;
+  font-size: 1.04rem;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: var(--panel-strong);
+  padding: 0.42rem 0.74rem;
+  cursor: pointer;
+}
+#universe {
+  touch-action: pan-y;
+}
+.note-card {
+  max-width: 69%;
+}
+.meeting-board {
+  width: min(28rem, 42vw);
+}
+.meeting-tray {
+  max-width: 36%;
+  max-height: 10rem;
+}
+.meeting-planet {
+  cursor: pointer;
+}
+@media (max-aspect-ratio: 5/4) {
+  html {
+    font-size: clamp(12px, 3.45vw, 16px);
+  }
+  .stage {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .topbar {
+    top: 3%;
+  }
+  .status {
+    flex-direction: column;
+    gap: 0.3rem;
+    align-items: end;
+  }
+  #visit {
+    top: 15%;
+    right: auto;
+    left: 5%;
+    width: 11rem;
+    height: 2.8rem;
+  }
+  .tools {
+    display: flex;
+    top: 15%;
+    right: 5%;
+    gap: 0.28rem;
+  }
+  .tools button {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+  .timeline-panel {
+    width: 94%;
+    bottom: 2%;
+    padding: 0.65rem 0.8rem;
+  }
+  .time-copy {
+    margin: 0 0 0.3rem;
+  }
+  .time-copy span:last-child {
+    display: none;
+  }
+  .ticks span {
+    font-size: 0.83rem;
+    min-width: 0;
+  }
+  .detail,
+  .note-composer,
+  .meeting-panel,
+  .feature-panel {
+    padding: 2%;
+  }
+  .detail-card,
+  .feature-card,
+  .meeting-card,
+  .note-card {
+    width: 100%;
+    max-width: 100%;
+    height: 98%;
+    aspect-ratio: auto;
+  }
+  .detail-card img {
+    height: 50%;
+    object-fit: contain;
+    top: 0;
+  }
+  .detail-copy {
+    top: 48%;
+    width: 92%;
+    left: 4%;
+    padding: 1rem;
+    max-height: 50%;
+    overflow: auto;
+  }
+  .detail-copy h2 {
+    font-size: 1.4rem;
+  }
+  .detail-mailbox {
+    display: none;
+  }
+  .note-card {
+    background: var(--paper);
+    border-radius: 1rem;
+  }
+  .note-card > img {
+    display: none;
+  }
+  .note-content {
+    inset: 12% 4% 4%;
+  }
+  .note-content h2,
+  .note-content button,
+  .note-content textarea,
+  .chat-log .bubble {
+    font-size: 1rem;
+  }
+  .feature-content,
+  .feature-content.is-interest-mode {
+    inset: 0;
+    padding: 4.3rem 5% 4%;
+    overflow: auto;
+    background: #fff6dfaa;
+  }
+  .feature-content.is-interest-mode .interest-card {
+    width: min(60%, 16rem);
+    margin-top: 5rem;
+  }
+  .feature-stage {
+    flex: none;
+  }
+  .meeting-content {
+    inset: 5% 4%;
+  }
+  .meeting-content > p:not(.eyebrow) {
+    max-width: 85%;
+  }
+  .meeting-board {
+    width: min(70vw, 46vh);
+    top: 47%;
+  }
+  .meeting-tray {
+    max-width: 100%;
+    max-height: 21%;
+    gap: 0.3rem;
+  }
+  .meeting-summary {
+    display: none;
+  }
+  .meeting-seat .meeting-planet {
+    width: 3.3rem;
+    height: 3.3rem;
+  }
+  .meeting-planet {
+    min-width: 5rem;
+  }
+  .meeting-seat .meeting-planet img {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  .close {
+    width: 3rem;
+    height: 3rem;
+    z-index: 40;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .plan-form,
+  .checkin-card-picker {
+    width: 100%;
+    padding: 0.7rem;
+  }
+  .plan-form label,
+  .plan-form input,
+  .custom-checkin,
+  .custom-checkin textarea,
+  .interest-copy span,
+  .feature-result {
+    font-size: 1rem;
+  }
+  .checkin-card-picker {
+    grid-template-columns: 1fr;
+  }
+  .checkin-card-preview {
+    justify-self: center;
+  }
+  .feature-content.is-interest-mode:has(.match-card) .feature-stage {
+    position: static;
+    display: grid;
+  }
+  .feature-content.is-interest-mode:has(.match-card) {
+    padding-top: 4.5rem;
+  }
+  .feature-content.is-interest-mode .interest-card {
+    margin-top: 7rem;
+  }
+  .meeting-seat {
+    min-width: 0;
+  }
+  .topbar {
+    pointer-events: none;
+  }
+}
+.feature-content.is-interest-mode:has(.match-card) .feature-stage {
+  position: static;
+  display: grid;
+}
+.feature-content.is-interest-mode:has(.match-card) {
+  overflow: auto;
+}
+</style>
+  </head>
+  <body>
+    <main class="stage" aria-label="Relation Universe OS interactive demo">
+      <canvas id="universe" aria-label="Animated relationship universe"></canvas>
+
+      <section class="hud topbar">
+        <div class="time-block">
+          <p class="eyebrow" id="dateLabel">July 6, 2026</p>
+          <h1 id="clockLabel">00:00</h1>
+        </div>
+        <div class="status">
+          <span id="sceneLabel">Class Orbit</span>
+          <span id="nearbyLabel">nearby: 18 planets</span>
+        </div>
+      </section>
+
+      <select id="visit" aria-label="Visit a planet">
+        <option value="">Visit a planet</option>
+      </select>
+      <aside class="tools" aria-label="System tools">
+        <button id="zoomIn" title="Zoom in">+</button>
+        <button id="zoomOut" title="Zoom out">-</button>
+        <button id="resetView" title="Return to now">Now</button>
+      </aside>
+
+      <section class="timeline-panel" aria-label="Timeline replay control">
+        <div class="time-copy">
+          <span id="timeName">class</span>
+          <span id="timeDescription">Nearby classmates are attracted into your orbit.</span>
+        </div>
+        <input id="timeline" aria-label="Time of day" type="range" min="0" max="100" value="28" />
+        <div class="ticks" aria-hidden="true">
+          <span>morning</span>
+          <span>class</span>
+          <span>office</span>
+          <span>hiking</span>
+          <span>night</span>
+        </div>
+      </section>
+
+      <section class="detail" id="detail" aria-hidden="true">
+        <div class="detail-card">
+          <button id="closeDetail" class="close" aria-label="Close detail">×</button>
+          <img src="./assets/planet-detail.webp" alt="" />
+          <button id="detailMailbox" class="detail-mailbox is-hidden" aria-label="Open my mailbox"></button>
+          <div class="detail-copy">
+            <p class="eyebrow" id="detailOrbit">shared orbit</p>
+            <h2 id="detailName">My Planet</h2>
+            <p id="detailText">
+              A planet is not a profile card. It is a small world with memories, objects, and traces of shared
+              time.
+            </p>
+            <div class="detail-actions">
+              <button id="leaveNote">Leave a note</button>
+              <button id="featureAction" class="is-hidden">Open feature</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="note-composer" id="noteComposer" aria-hidden="true">
+        <div class="note-card chat-card">
+          <button id="closeNote" class="close note-close" aria-label="Close note">×</button>
+          <button id="noteBack" class="close note-back is-hidden" type="button" aria-label="Back to mailbox">
+            &lt;
+          </button>
+          <img src="./assets/details/note-paper-4x3.webp" alt="" />
+          <div class="note-content">
+            <p class="eyebrow" id="noteMode">planet mail</p>
+            <h2 id="noteTarget">To this planet</h2>
+            <div class="chat-log" id="chatLog" aria-label="Conversation messages"></div>
+            <div class="chat-input">
+              <textarea id="noteText" maxlength="120" placeholder="Write a tiny trace..."></textarea>
+              <button id="sendNote">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-panel" id="featurePanel" aria-hidden="true">
+        <div class="feature-card">
+          <button id="closeFeature" class="close" aria-label="Close feature">×</button>
+          <img id="featureBg" src="./assets/features/interest-cards-bg.webp" alt="" />
+          <div class="feature-content" id="featureContent"></div>
+        </div>
+      </section>
+
+      <section class="meeting-panel" id="meetingPanel" aria-hidden="true">
+        <div class="meeting-card">
+          <button id="closeMeeting" class="close" aria-label="Close meeting">×</button>
+          <img src="./assets/features/roundtable-meeting-bg.webp" alt="" />
+          <div class="meeting-content">
+            <p class="eyebrow">topic orbit</p>
+            <h2>Roundtable Meeting</h2>
+            <p>Tap or drag planets to invite them.</p>
+            <div class="meeting-board" id="meetingBoard">
+              <button class="meeting-center" id="startMeeting" type="button">Start</button>
+            </div>
+            <div class="meeting-tray" id="meetingTray" aria-label="Planets to invite"></div>
+            <div class="meeting-summary" id="meetingSummary">0 planets joined.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="image-preview" id="imagePreview" aria-hidden="true">
+        <button id="closePreview" class="close" aria-label="Close preview">×</button>
+        <img id="previewImage" src="" alt="" />
+        <div id="previewCard" class="preview-card is-hidden" aria-hidden="true">
+          <img id="previewCardImage" src="" alt="" />
+          <div id="previewCardText" class="preview-card-text"></div>
+        </div>
+      </section>
+    </main>
+
+    <script>(()=>{var r={Orders:"\u8BA2\u5355","Order Items":"\u8BA2\u5355\u660E\u7EC6","Menu Items":"\u83DC\u5355",Customers:"\u987E\u5BA2",Reviews:"\u8BC4\u4EF7","Data Analyst":"\u6570\u636E\u5206\u6790\u5E08","Menu Expert":"\u83DC\u5355\u4E13\u5BB6","Operations Expert":"\u8FD0\u8425\u4E13\u5BB6","Finance Advisor":"\u8D22\u52A1\u987E\u95EE","Marketing Expert":"\u8425\u9500\u4E13\u5BB6","Reputation Analyst":"\u53E3\u7891\u5206\u6790\u5E08","Evidence Auditor":"\u8BC1\u636E\u5BA1\u6838\u5458","Inviting relevant experts":"\u9080\u8BF7\u76F8\u5173\u4E13\u5BB6","Round 1: Independent diagnosis":"\u7B2C\u4E00\u8F6E \xB7 \u72EC\u7ACB\u8BCA\u65AD","Round 2: Cross review":"\u7B2C\u4E8C\u8F6E \xB7 \u4EA4\u53C9\u590D\u6838","Synthesizing action plan":"\u6C47\u603B\u884C\u52A8\u8BA1\u5212","Consultation complete (some experts unavailable)":"\u4F1A\u8BCA\u5B8C\u6210\uFF0C\u90E8\u5206\u4E13\u5BB6\u672A\u53C2\u4E0E","Growth Quality":"\u589E\u957F\u8D28\u91CF",Profitability:"\u76C8\u5229\u80FD\u529B","Financial Health":"\u8D22\u52A1\u72B6\u51B5","Menu Performance":"\u83DC\u5355\u8868\u73B0","Operating Efficiency":"\u8FD0\u8425\u6548\u7387","Customer Retention":"\u987E\u5BA2\u7559\u5B58","Customer Quality":"\u5BA2\u7FA4\u8D28\u91CF","Sample Data":"\u6837\u4F8B\u6570\u636E","Expert Consultation":"\u4E13\u5BB6\u4F1A\u8BCA","Action Plan":"\u884C\u52A8\u8BA1\u5212",Contributed:"\u5DF2\u53D1\u8A00",Waiting:"\u7B49\u5F85\u4E2D","Cross Review":"\u4EA4\u53C9\u590D\u6838","Independent Diagnosis":"\u72EC\u7ACB\u8BCA\u65AD","Opening the consultation room":"\u6B63\u5728\u8FDB\u5165\u4F1A\u8BCA\u5BA4",Expert:"\u4E13\u5BB6","Complete with gaps":"\u90E8\u5206\u5B8C\u6210",Complete:"\u5B8C\u6210",Baseline:"\u57FA\u51C6\u65B9\u6848","A 15% discount runs across the menu.":"\u5168\u5E97\u83DC\u54C1\u6253\u516B\u4E94\u6298\u3002","More lunch staff":"\u5348\u95F4\u589E\u6D3E\u4EBA\u624B","Extra help during the lunch rush.":"\u5348\u9910\u9AD8\u5CF0\u52A0\u6D3E\u4EBA\u624B\u3002","No storewide discount":"\u53D6\u6D88\u5168\u5E97\u6298\u6263","Keep regular prices on every dish.":"\u6240\u6709\u83DC\u54C1\u6309\u539F\u4EF7\u9500\u552E\u3002","Daily order growth":"\u65E5\u5747\u8BA2\u5355\u589E\u5E45","Gross margin change":"\u6BDB\u5229\u7387\u53D8\u5316","Recent gross margin":"\u8FD1\u671F\u6BDB\u5229\u7387","Earlier lunch wait":"\u524D\u671F\u5348\u9910\u7B49\u5019\u65F6\u95F4","Recent lunch wait":"\u8FD1\u671F\u5348\u9910\u7B49\u5019\u65F6\u95F4","Campaign repeat rate":"\u6D3B\u52A8\u83B7\u5BA2\u590D\u8D2D\u7387","Organic repeat rate":"\u81EA\u7136\u83B7\u5BA2\u590D\u8D2D\u7387","420 orders \xF7 7 days = 60 per day. 560 \xF7 7 = 80. The increase is 20 \xF7 60, or 33.3%.":"420 \u5355\u9664\u4EE5 7 \u5929\uFF0C\u65E5\u5747 60 \u5355\u3002560 \u5355\u9664\u4EE5 7 \u5929\uFF0C\u65E5\u5747 80 \u5355\u3002\u589E\u5E45\u4E3A 20 \xF7 60\uFF0C\u5373 33.3%\u3002","Revenue after discounts less item costs, divided by revenue after discounts. This excludes labor and rent.":"\u6298\u540E\u6536\u5165\u51CF\u53BB\u83DC\u54C1\u6210\u672C\uFF0C\u518D\u9664\u4EE5\u6298\u540E\u6536\u5165\u3002\u4E0D\u542B\u4EBA\u5DE5\u548C\u79DF\u91D1\u3002","Among customers acquired by the campaign, the share with at least two orders in the final week.":"\u901A\u8FC7\u6D3B\u52A8\u83B7\u5F97\u7684\u987E\u5BA2\u4E2D\uFF0C\u6700\u540E\u4E00\u5468\u81F3\u5C11\u4E0B\u5355\u4E24\u6B21\u7684\u5360\u6BD4\u3002","Among organic customers, the share with at least two orders in the final week. The extreme split is intentional in this simulation.":"\u81EA\u7136\u5230\u5E97\u987E\u5BA2\u4E2D\uFF0C\u6700\u540E\u4E00\u5468\u81F3\u5C11\u4E0B\u5355\u4E24\u6B21\u7684\u5360\u6BD4\u3002\u6A21\u62DF\u6570\u636E\u7279\u610F\u653E\u5927\u4E86\u4E24\u7EC4\u7684\u5DEE\u5F02\u3002","Jul 5":"7 \u6708 5 \u65E5","Jul 13":"7 \u6708 13 \u65E5","Jul 11, 2026":"2026 \u5E74 7 \u6708 11 \u65E5","Jul 19, 2026":"2026 \u5E74 7 \u6708 19 \u65E5","Check which dishes earned less per order.":"\u6838\u5BF9\u54EA\u4E9B\u83DC\u54C1\u5355\u7B14\u8D5A\u5F97\u5C11\u4E86\u3002","A smaller gap remains at regular prices.":"\u6062\u590D\u539F\u4EF7\u540E\uFF0C\u5DEE\u8DDD\u7F29\u5C0F\u4E86\uFF0C\u4F46\u4ECD\u7136\u5B58\u5728\u3002","Check the mix of mains and add-ons.":"\u68C0\u67E5\u4E3B\u83DC\u548C\u52A0\u8D2D\u83DC\u54C1\u7684\u642D\u914D\u3002","The simulated menu has no storewide discount. A shift in the mix of dishes could still lower margin.":"\u6B64\u65B9\u6848\u6CA1\u6709\u5168\u5E97\u6298\u6263\uFF0C\u83DC\u54C1\u9500\u552E\u7ED3\u6784\u53D8\u5316\u4ECD\u53EF\u80FD\u62C9\u4F4E\u6BDB\u5229\u7387\u3002","The totals do not tell us how often people ordered higher-margin sides. Compare baskets before changing the menu.":"\u770B\u603B\u6570\u65E0\u6CD5\u5224\u65AD\u9AD8\u6BDB\u5229\u5C0F\u83DC\u7684\u52A0\u8D2D\u9891\u7387\u3002\u5148\u5BF9\u6BD4\u6BCF\u7B14\u8BA2\u5355\u7684\u83DC\u54C1\u6784\u6210\uFF0C\u518D\u51B3\u5B9A\u662F\u5426\u8C03\u6574\u83DC\u5355\u3002","With added lunch coverage, the second week stayed close to the first. We still need the cost of those hours.":"\u5348\u9910\u589E\u52A0\u4EBA\u624B\u540E\uFF0C\u7B2C\u4E8C\u5468\u7684\u7B49\u5F85\u65F6\u95F4\u548C\u7B2C\u4E00\u5468\u63A5\u8FD1\uFF0C\u8FD8\u9700\u8981\u6838\u7B97\u989D\u5916\u7684\u4EBA\u5DE5\u6210\u672C\u3002","The average hides the busiest part of the rush. Separate queue time from cooking time.":"\u5E73\u5747\u503C\u63A9\u76D6\u4E86\u9AD8\u5CF0\u671F\u7684\u62E5\u5835\u3002\u9700\u8981\u628A\u6392\u961F\u65F6\u95F4\u548C\u70F9\u996A\u65F6\u95F4\u5206\u5F00\u3002","Compare labor cost per order across lunch shifts.":"\u6BD4\u8F83\u4E0D\u540C\u5348\u73ED\u7684\u5355\u7B14\u8BA2\u5355\u4EBA\u5DE5\u6210\u672C\u3002","Try one extra hand at pickup for a week.":"\u53D6\u9910\u5904\u591A\u5B89\u6392\u4E00\u540D\u5458\u5DE5\uFF0C\u5148\u8BD5\u4E00\u5468\u3002","Campaign diners rarely return in this sample.":"\u8FD9\u6279\u6837\u4F8B\u4E2D\uFF0C\u6D3B\u52A8\u5E26\u6765\u7684\u987E\u5BA2\u5F88\u5C11\u590D\u8D2D\u3002","Regular prices did not eliminate the margin drop.":"\u6062\u590D\u539F\u4EF7\u540E\uFF0C\u6BDB\u5229\u7387\u4ECD\u6709\u4E0B\u6ED1\u3002","More orders alone cannot justify a discount.":"\u8BA2\u5355\u589E\u52A0\uFF0C\u8FD8\u4E0D\u8DB3\u4EE5\u8BF4\u660E\u503C\u5F97\u6253\u6298\u3002","Check costs and product mix before testing another price change.":"\u4E0B\u4E00\u6B21\u8C03\u4EF7\u524D\uFF0C\u5148\u6838\u5BF9\u6210\u672C\u548C\u83DC\u54C1\u9500\u552E\u7ED3\u6784\u3002","The sample includes a 15% discount. Compare the regular-price scenario to see how much of the gap remains.":"\u6837\u4F8B\u91C7\u7528\u5168\u5E97\u516B\u4E94\u6298\u3002\u5BF9\u7167\u539F\u4EF7\u65B9\u6848\uFF0C\u770B\u770B\u5DEE\u8DDD\u8FD8\u5269\u591A\u5C11\u3002","Faster service is only one signal.":"\u670D\u52A1\u63D0\u901F\u53EA\u662F\u5176\u4E2D\u4E00\u4E2A\u4FE1\u53F7\u3002","Wait times cannot explain repeat orders on their own.":"\u53EA\u770B\u7B49\u5019\u65F6\u95F4\uFF0C\u89E3\u91CA\u4E0D\u4E86\u590D\u8D2D\u60C5\u51B5\u3002","The wait averages and repeat rates describe different groups. Check feedback from the same lunch customers before linking the two.":"\u5E73\u5747\u7B49\u5019\u65F6\u95F4\u548C\u590D\u8D2D\u7387\u5BF9\u5E94\u4E0D\u540C\u5BA2\u7FA4\u3002\u5148\u770B\u540C\u4E00\u6279\u5348\u9910\u987E\u5BA2\u7684\u53CD\u9988\uFF0C\u518D\u5224\u65AD\u4E24\u8005\u6709\u6CA1\u6709\u5173\u7CFB\u3002","Keep the figures. Test the explanation.":"\u6570\u5B57\u53EF\u4EE5\u786E\u8BA4\uFF0C\u539F\u56E0\u8FD8\u8981\u9A8C\u8BC1\u3002","The dates match across the comparisons. We can verify the changes in orders, margin and waits. None of those changes proves why a guest returned.":"\u5404\u7EC4\u5BF9\u6BD4\u7684\u65E5\u671F\u4E00\u81F4\uFF0C\u8BA2\u5355\u3001\u6BDB\u5229\u7387\u548C\u7B49\u5019\u65F6\u95F4\u7684\u53D8\u5316\u90FD\u53EF\u6838\u5B9E\uFF0C\u4F46\u90FD\u4E0D\u80FD\u8BC1\u660E\u987E\u5BA2\u4E3A\u4F55\u518D\u6B21\u5149\u987E\u3002","Start with a small, reversible test and review the numbers after seven days.":"\u5148\u505A\u4E00\u9879\u968F\u65F6\u80FD\u64A4\u56DE\u7684\u5C0F\u5B9E\u9A8C\uFF0C\u4E03\u5929\u540E\u590D\u76D8\u3002","Check the cost of the top five dishes":"\u6838\u5BF9\u9500\u91CF\u524D\u4E94\u7684\u83DC\u54C1\u6210\u672C","Check discounts and margin by dish":"\u6838\u5BF9\u6298\u6263\u548C\u6BCF\u9053\u83DC\u7684\u6BDB\u5229\u7387","Compare ingredient costs with the previous week.":"\u5BF9\u7167\u4E0A\u5468\u7684\u98DF\u6750\u6210\u672C\u3002","Split discounted and full-price baskets.":"\u5206\u5F00\u770B\u6298\u6263\u8BA2\u5355\u548C\u539F\u4EF7\u8BA2\u5355\u3002","Rank the five busiest dishes by gross profit per serving.":"\u5C06\u4E94\u9053\u70ED\u9500\u83DC\u6309\u6BCF\u4EFD\u6BDB\u5229\u6392\u5E8F\u3002","Test a lunch set only if the basket mix explains the gap.":"\u53EA\u6709\u5F53\u8BA2\u5355\u4E2D\u7684\u83DC\u54C1\u7EC4\u5408\u80FD\u89E3\u91CA\u5DEE\u8DDD\u65F6\uFF0C\u518D\u8BD5\u5348\u9910\u5957\u9910\u3002","Find which dishes account for the margin change.":"\u627E\u51FA\u5F71\u54CD\u6BDB\u5229\u7387\u7684\u5177\u4F53\u83DC\u54C1\u3002","A cheaper set could replace profitable orders.":"\u4F4E\u4EF7\u5957\u9910\u53EF\u80FD\u6324\u6389\u539F\u672C\u76C8\u5229\u7684\u8BA2\u5355\u3002","Check the cost of extra lunch coverage":"\u6838\u7B97\u5348\u95F4\u589E\u6D3E\u4EBA\u624B\u7684\u6210\u672C","Run a lunch pickup trial":"\u8BD5\u7740\u8C03\u6574\u5348\u9910\u53D6\u9910\u6D41\u7A0B","Record handoff times from 11 am to 2 pm.":"\u8BB0\u5F55\u4E0A\u5348 11 \u70B9\u81F3\u4E0B\u5348 2 \u70B9\u7684\u4EA4\u63A5\u8017\u65F6\u3002","Compare labor hours with the original roster.":"\u548C\u539F\u6392\u73ED\u8868\u6BD4\u8F83\u603B\u5DE5\u65F6\u3002","Assign one person to pack and hand off orders.":"\u5B89\u6392\u4E13\u4EBA\u8D1F\u8D23\u6253\u5305\u548C\u4EA4\u9910\u3002","Compare the same weekdays after seven days.":"\u4E03\u5929\u540E\u5BF9\u6BD4\u4E24\u5468\u4E2D\u76F8\u540C\u7684\u661F\u671F\u51E0\u3002","Check whether the shorter wait is affordable.":"\u5224\u65AD\u4E3A\u7F29\u77ED\u7B49\u5F85\u589E\u52A0\u7684\u5F00\u9500\u80FD\u5426\u627F\u62C5\u3002","Reduce congestion at the pickup counter.":"\u7F13\u89E3\u53D6\u9910\u53F0\u62E5\u5835\u3002","Extra staff time can offset gross profit.":"\u989D\u5916\u4EBA\u5DE5\u6210\u672C\u53EF\u80FD\u62B5\u6D88\u65B0\u589E\u6BDB\u5229\u3002","Test a second-visit invitation":"\u8BD5\u53D1\u4E8C\u6B21\u5230\u5E97\u9080\u8BF7","Split a new campaign cohort into two groups.":"\u5C06\u6D3B\u52A8\u65B0\u5BA2\u5206\u6210\u4E24\u7EC4\u3002","Invite one group back without a discount.":"\u9080\u8BF7\u5176\u4E2D\u4E00\u7EC4\u518D\u6B21\u5230\u5E97\uFF0C\u4E0D\u63D0\u4F9B\u6298\u6263\u3002","Compare repeat orders after a full week of observation.":"\u89C2\u5BDF\u6EE1\u4E00\u5468\u518D\u6BD4\u8F83\u590D\u8D2D\u3002","Learn whether a reminder changes repeat orders.":"\u4E86\u89E3\u63D0\u9192\u80FD\u5426\u6539\u53D8\u590D\u8D2D\u884C\u4E3A\u3002","Late arrivals have less time to return.":"\u8F83\u665A\u5230\u5E97\u7684\u987E\u5BA2\u53EF\u4F9B\u590D\u8D2D\u7684\u65F6\u95F4\u66F4\u77ED\u3002",Scenarios:"\u573A\u666F",Consultation:"\u7ECF\u8425\u4F1A\u8BCA",Resume:"\u7EE7\u7EED",Pause:"\u6682\u505C","View action plan":"\u67E5\u770B\u884C\u52A8\u8BA1\u5212","Skip to report":"\u8DF3\u81F3\u62A5\u544A","EXPERT TEAM":"\u4E13\u5BB6\u56E2\u961F","Consultation Experts":"\u53C2\u4E0E\u4F1A\u8BCA\u7684\u4E13\u5BB6","Only experts relevant to the detected issues are invited.":"\u53EA\u9080\u8BF7\u4E0E\u5F53\u524D\u95EE\u9898\u6709\u5173\u7684\u4E13\u5BB6\u3002","Proposed Action":"\u884C\u52A8\u5EFA\u8BAE","GUIDED REPLAY":"\u5F15\u5BFC\u56DE\u653E","Two rounds of expert review":"\u4E24\u8F6E\u4E13\u5BB6\u4F1A\u8BCA","Select an evidence ID to check the figures behind a claim.":"\u70B9\u5F00\u8BC1\u636E\u7F16\u53F7\uFF0C\u6838\u5BF9\u5224\u65AD\u80CC\u540E\u7684\u6570\u636E\u3002",REPLAY:"\u56DE\u653E","Consultation Discussion":"\u4F1A\u8BCA\u8BA8\u8BBA","Experts are reviewing metrics and evidence":"\u4E13\u5BB6\u6B63\u5728\u6838\u5BF9\u6307\u6807\u548C\u8BC1\u636E","The first analysis should appear shortly":"\u7B2C\u4E00\u6761\u5206\u6790\u5373\u5C06\u51FA\u73B0","CONSULTATION LOG":"\u4F1A\u8BCA\u8BB0\u5F55","Evidence review":"\u8BC1\u636E\u590D\u6838","The reviewer separates observed changes from possible causes.":"\u5BA1\u6838\u5458\u4F1A\u533A\u5206\u5DF2\u7ECF\u89C2\u5BDF\u5230\u7684\u53D8\u5316\u548C\u53EF\u80FD\u7684\u539F\u56E0\u3002","SAMPLE DATA":"\u6837\u4F8B\u6570\u636E","Evidence Details":"\u8BC1\u636E\u8BE6\u60C5","Calculated from simulated records":"\u6839\u636E\u6A21\u62DF\u8BB0\u5F55\u8BA1\u7B97",Metric:"\u6307\u6807","Observed Value":"\u89C2\u6D4B\u503C","Data Period":"\u6570\u636E\u5468\u671F","Evidence ID":"\u8BC1\u636E\u7F16\u53F7",Calculation:"\u8BA1\u7B97\u65B9\u6CD5",Dimensions:"\u7EF4\u5EA6","July 12 is a buffer day. Both comparison windows contain seven full days.":"7 \u6708 12 \u65E5\u4E3A\u7F13\u51B2\u65E5\u3002\u4E24\u6BB5\u5BF9\u6BD4\u5468\u671F\u5404\u542B\u5B8C\u6574\u7684\u4E03\u5929\u3002","Execution Steps":"\u6267\u884C\u6B65\u9AA4","Expected Impact":"\u9884\u671F\u5F71\u54CD","Key Risks":"\u4E3B\u8981\u98CE\u9669",Validation:"\u9A8C\u8BC1",Track:"\u8DDF\u8E2A\u6307\u6807","Consultation Replay":"\u4F1A\u8BCA\u56DE\u653E","Round 1 \xB7 Independent Diagnosis":"\u7B2C\u4E00\u8F6E \xB7 \u72EC\u7ACB\u8BCA\u65AD","Round 2 \xB7 Cross Review":"\u7B2C\u4E8C\u8F6E \xB7 \u4EA4\u53C9\u590D\u6838","CONSULTATION COMPLETE":"\u4F1A\u8BCA\u5B8C\u6210","Business Consultation Report":"\u7ECF\u8425\u8BCA\u65AD\u62A5\u544A","Use the evidence links to check each proposed experiment.":"\u70B9\u5F00\u8BC1\u636E\u94FE\u63A5\uFF0C\u9010\u9879\u6838\u5BF9\u5B9E\u9A8C\u5EFA\u8BAE\u3002","Business Health":"\u7ECF\u8425\u5065\u5EB7\u5EA6","Sample score":"\u6837\u4F8B\u8BC4\u5206","90-DAY ACTION PLAN":"90 \u5929\u884C\u52A8\u8BA1\u5212","Start with the three highest-impact actions":"\u5148\u505A\u5F71\u54CD\u6700\u5927\u7684\u4E09\u4EF6\u4E8B","Start P1 within 7 days, P2 within 30 days, and P3 within 90 days.":"P1 \u5728 7 \u5929\u5185\u542F\u52A8\uFF0CP2 \u5728 30 \u5929\u5185\uFF0CP3 \u5728 90 \u5929\u5185\u3002","READY TO CONSULT":"\u53EF\u4EE5\u5F00\u59CB\u4F1A\u8BCA","Data check passed":"\u6570\u636E\u68C0\u67E5\u901A\u8FC7",records:"\u6761\u8BB0\u5F55","Data period":"\u6570\u636E\u5468\u671F","Synthetic records only":"\u4EC5\u4F7F\u7528\u6A21\u62DF\u8BB0\u5F55","Start consultation":"\u5F00\u59CB\u4F1A\u8BCA","What changes across scenarios?":"\u5207\u6362\u65B9\u6848\u540E\uFF0C\u54EA\u4E9B\u7ED3\u679C\u53D8\u4E86\uFF1F","Pick a row to switch the entire report. Each scenario has the same order volume.":"\u70B9\u9009\u4EFB\u610F\u4E00\u884C\u5207\u6362\u6574\u4EFD\u62A5\u544A\u3002\u5404\u65B9\u6848\u7684\u8BA2\u5355\u91CF\u76F8\u540C\u3002",Scenario:"\u65B9\u6848",Margin:"\u6BDB\u5229\u7387","Lunch wait":"\u5348\u9910\u7B49\u5019",Score:"\u8BC4\u5206","Harbor Kitchen":"\u6E2F\u6E7E\u5C0F\u53A8","Sample restaurant":"\u793A\u4F8B\u95E8\u5E97","Try a comparison":"\u8BD5\u7740\u6BD4\u8F83","Switch scenarios to see which advice changes.":"\u5207\u6362\u65B9\u6848\uFF0C\u770B\u770B\u54EA\u4E9B\u5EFA\u8BAE\u968F\u4E4B\u6539\u53D8\u3002","Change scenario":"\u5207\u6362\u65B9\u6848","HARBOR KITCHEN / JUL 5\u201319":"\u6E2F\u6E7E\u5C0F\u53A8 / 7 \u6708 5 \u65E5\u81F3 19 \u65E5","More orders.":"\u8BA2\u5355\u591A\u4E86\uFF0C","Less margin.":"\u6BDB\u5229\u7387\u5374\u964D\u4E86\u3002","What should the owner check first? Pick a scenario and follow seven specialists as they compare two weeks of orders.":"\u5E97\u4E3B\u8BE5\u5148\u67E5\u4EC0\u4E48\uFF1F\u9009\u4E00\u4E2A\u65B9\u6848\uFF0C\u8DDF\u7740\u4E03\u4F4D\u4E13\u5BB6\u5BF9\u6BD4\u4E24\u5468\u7684\u8BA2\u5355\u3002","1,040 simulated orders":"1,040 \u7B14\u6A21\u62DF\u8BA2\u5355","Two rounds of review":"\u4E24\u8F6E\u4F1A\u8BCA","Prewritten advice with evidence":"\u9884\u8BBE\u5EFA\u8BAE\u9644\u6709\u6570\u636E\u4F9D\u636E","Choose a scenario":"\u9009\u62E9\u573A\u666F","Use demo data":"\u4F7F\u7528\u793A\u4F8B\u6570\u636E",Next:"\u4E0B\u4E00\u6B65","Compare another scenario":"\u5BF9\u6BD4\u5176\u4ED6\u65B9\u6848","Class Orbit":"\u8BFE\u5802\u8F68\u9053","nearby: 18 planets":"\u9644\u8FD1\u6709 18 \u9897\u661F\u7403","Visit a planet":"\u62DC\u8BBF\u661F\u7403",Now:"\u6B64\u523B",class:"\u8BFE\u5802","Nearby classmates are attracted into your orbit.":"\u8EAB\u8FB9\u7684\u540C\u5B66\u6B63\u8FDB\u5165\u4F60\u7684\u8F68\u9053\u3002",morning:"\u6E05\u6668",office:"\u529E\u516C\u5BA4",hiking:"\u5F92\u6B65",night:"\u591C\u665A","shared orbit":"\u5171\u540C\u8F68\u9053","My Planet":"\u6211\u7684\u661F\u7403","A planet is not a profile card. It is a small world with memories, objects, and traces of shared time.":"\u6BCF\u9897\u661F\u7403\u90FD\u662F\u4E00\u4E2A\u5C0F\u4E16\u754C\uFF0C\u91CC\u9762\u6709\u56DE\u5FC6\u3001\u7269\u4EF6\u548C\u66FE\u7ECF\u4E00\u8D77\u5EA6\u8FC7\u7684\u65F6\u5149\u3002","Leave a note":"\u7559\u8A00","Open feature":"\u6253\u5F00\u529F\u80FD","planet mail":"\u661F\u7403\u4FE1\u4EF6","To this planet":"\u5BC4\u7ED9\u8FD9\u9897\u661F\u7403",Send:"\u53D1\u9001","topic orbit":"\u8BDD\u9898\u8F68\u9053","Roundtable Meeting":"\u5706\u684C\u8BA8\u8BBA","Tap or drag planets to invite them.":"\u70B9\u51FB\u6216\u62D6\u52A8\u661F\u7403\uFF0C\u9080\u8BF7\u5927\u5BB6\u52A0\u5165\u3002",Start:"\u5F00\u59CB","0 planets joined.":"\u8FD8\u6CA1\u6709\u661F\u7403\u52A0\u5165\u3002","I watered the little flowers near your door this morning. The rose looked calm under the glass, and the fox kept sitting beside it as if he was guarding your whole tiny world.":"\u4ECA\u65E9\u6211\u7ED9\u4F60\u95E8\u53E3\u7684\u5C0F\u82B1\u6D47\u4E86\u6C34\u3002\u73BB\u7483\u7F69\u91CC\u7684\u73AB\u7470\u5F88\u5B89\u9759\uFF0C\u72D0\u72F8\u4E00\u76F4\u5750\u5728\u65C1\u8FB9\uFF0C\u50CF\u5728\u5B88\u62A4\u4F60\u7684\u6574\u4E2A\u5C0F\u4E16\u754C\u3002","Plan invitation: Weekend walk at Riverside trail.":"\u9080\u8BF7\u4F60\u5468\u672B\u53BB\u6CB3\u8FB9\u5C0F\u5F84\u6563\u6B65\u3002","Sat 4:00 PM":"\u5468\u516D\u4E0B\u5348\u56DB\u70B9","I found a quiet route with a small bridge. Maybe we can walk there and talk about the planets we have been drawing.":"\u6211\u627E\u5230\u4E00\u6761\u5B89\u9759\u7684\u5C0F\u8DEF\uFF0C\u8DEF\u4E0A\u6709\u5EA7\u5C0F\u6865\u3002\u6211\u4EEC\u53EF\u4EE5\u8FB9\u8D70\u8FB9\u804A\u6700\u8FD1\u753B\u7684\u661F\u7403\u3002","Professor Lin":"\u6797\u6559\u6388","Your orbit map is becoming clearer. Try making every relationship do something different: family can protect, friends can exchange memories, partners can build, and strangers can decide whether to stay.":"\u4F60\u7684\u8F68\u9053\u56FE\u8D8A\u6765\u8D8A\u6E05\u695A\u4E86\u3002\u8BD5\u7740\u8BA9\u6BCF\u79CD\u5173\u7CFB\u90FD\u6709\u81EA\u5DF1\u7684\u4E92\u52A8\u65B9\u5F0F\u3002\u5BB6\u4EBA\u53EF\u4EE5\u5B88\u62A4\u5F7C\u6B64\uFF0C\u670B\u53CB\u4EA4\u6362\u56DE\u5FC6\uFF0C\u4F19\u4F34\u4E00\u8D77\u521B\u9020\uFF0C\u964C\u751F\u4EBA\u81EA\u5DF1\u51B3\u5B9A\u662F\u5426\u7559\u4E0B\u3002","Hiking Trails":"\u5F92\u6B65\u8DEF\u7EBF","Long routes, quiet views, and small checkpoints saved along the way.":"\u6F2B\u957F\u7684\u8DEF\u3001\u5B89\u9759\u7684\u98CE\u666F\uFF0C\u8FD8\u6709\u6CBF\u9014\u8BB0\u4E0B\u7684\u5C0F\u7AD9\u3002","Film Cameras":"\u80F6\u7247\u76F8\u673A","Imperfect photos, delayed surprises, and ordinary light kept on paper.":"\u4E0D\u5B8C\u7F8E\u7684\u7167\u7247\u3001\u8FDF\u6765\u7684\u60CA\u559C\uFF0C\u5E73\u5E38\u7684\u5149\u7559\u5728\u7EB8\u4E0A\u3002","Indie Games":"\u72EC\u7ACB\u6E38\u620F","Tiny worlds with strange rules, soft puzzles, and personal stories.":"\u5C0F\u5C0F\u7684\u4E16\u754C\u91CC\uFF0C\u6709\u53E4\u602A\u7684\u89C4\u5219\u3001\u6E29\u548C\u7684\u8C1C\u9898\u548C\u79C1\u4EBA\u7684\u6545\u4E8B\u3002","Night Markets":"\u591C\u5E02","Lanterns, snacks, noise, and cities remembered by taste.":"\u706F\u7B3C\u3001\u5C0F\u5403\u3001\u55A7\u95F9\uFF0C\u8FD8\u6709\u9760\u5473\u9053\u8BB0\u4F4F\u7684\u57CE\u5E02\u3002","Jazz Playlists":"\u7235\u58EB\u6B4C\u5355","Late-night songs, slow walks, and background music for thinking.":"\u6DF1\u591C\u7684\u6B4C\uFF0C\u6563\u6B65\u7684\u6162\u8282\u594F\uFF0C\u8FD8\u6709\u601D\u8003\u65F6\u542C\u7684\u80CC\u666F\u97F3\u4E50\u3002","Tea after class":"\u4E0B\u8BFE\u540E\u559D\u8336","A little tired":"\u6709\u70B9\u7D2F","Need a call":"\u60F3\u6253\u4E2A\u7535\u8BDD","Thinking of home":"\u60F3\u5BB6\u4E86","Stay soft today":"\u4ECA\u5929\u4E5F\u6E29\u67D4\u4E00\u70B9","I am safe today":"\u6211\u4ECA\u5929\u5F88\u5E73\u5B89","Warm tea, small steps":"\u559D\u53E3\u70ED\u8336\uFF0C\u6162\u6162\u6765",Me:"\u6211","This is my planet. The rose is the thing I protect, and the fox is my pet companion who follows me around this tiny world.":"\u8FD9\u662F\u6211\u7684\u661F\u7403\u3002\u6211\u5B88\u62A4\u7740\u73AB\u7470\uFF0C\u72D0\u72F8\u966A\u6211\u5728\u8FD9\u4E2A\u5C0F\u4E16\u754C\u91CC\u56DB\u5904\u8D70\u3002","Coco is my mom. Her planet is warm, steady, and full of small lights, like the window that is always on when I come home.":"Coco \u662F\u6211\u5988\u5988\u3002\u5979\u7684\u661F\u7403\u6E29\u6696\u5B89\u7A33\uFF0C\u5E03\u6EE1\u5C0F\u706F\uFF0C\u5C31\u50CF\u6211\u56DE\u5BB6\u65F6\u603B\u4EAE\u7740\u7684\u90A3\u6247\u7A97\u3002","Luna is family too. Her planet has lanterns and a balcony because she likes quiet nights and watching the sky before sleep.":"Luna \u4E5F\u662F\u6211\u7684\u5BB6\u4EBA\u3002\u5979\u559C\u6B22\u5728\u5B89\u9759\u7684\u591C\u91CC\u770B\u4E00\u4F1A\u513F\u5929\u7A7A\u518D\u7761\uFF0C\u6240\u4EE5\u5979\u7684\u661F\u7403\u4E0A\u6709\u706F\u7B3C\u548C\u9633\u53F0\u3002","Alex is a classmate. His planet carries chalk dust, notebooks, and the feeling of sitting nearby during class.":"Alex \u662F\u6211\u7684\u540C\u5B66\u3002\u7C89\u7B14\u7070\u548C\u7B14\u8BB0\u672C\u8BA9\u6211\u60F3\u8D77\u4E0A\u8BFE\u5750\u5728\u4ED6\u65C1\u8FB9\u7684\u65E5\u5B50\u3002","Jack is my close friend. His planet has tea, books, and a telescope because our friendship is made of long talks and shared curiosity.":"Jack \u662F\u6211\u7684\u597D\u670B\u53CB\u3002\u4ED6\u7684\u661F\u7403\u4E0A\u6709\u8336\u3001\u4E66\u548C\u671B\u8FDC\u955C\u3002\u6211\u4EEC\u603B\u662F\u5BF9\u540C\u6837\u7684\u4E8B\u597D\u5947\uFF0C\u4E00\u804A\u5C31\u804A\u5F88\u4E45\u3002","Leo is a project partner. His planet is covered with notes, maps, and a bridge because he is always building a way from idea to action.":"Leo \u662F\u6211\u7684\u9879\u76EE\u4F19\u4F34\u3002\u4ED6\u603B\u6709\u529E\u6CD5\u628A\u60F3\u6CD5\u505A\u51FA\u6765\uFF0C\u6240\u4EE5\u661F\u7403\u4E0A\u94FA\u6EE1\u4E86\u7EB8\u6761\u3001\u5730\u56FE\uFF0C\u8FD8\u6709\u4E00\u5EA7\u6865\u3002","Nora is another collaborator. Her planet has a windmill and rolled plans, like a workshop where unfinished ideas keep moving.":"Nora \u4E5F\u548C\u6211\u4E00\u8D77\u505A\u9879\u76EE\u3002\u5979\u7684\u661F\u7403\u4E0A\u6709\u98CE\u8F66\u548C\u6210\u5377\u7684\u56FE\u7EB8\uFF0C\u50CF\u4E00\u95F4\u603B\u6709\u65B0\u70B9\u5B50\u5728\u751F\u957F\u7684\u5DE5\u4F5C\u5BA4\u3002","Professor Lin appears during class time. The blackboard and guiding star show how her planet gives direction without taking over the orbit.":"\u6797\u6559\u6388\u5728\u4E0A\u8BFE\u65F6\u51FA\u73B0\u3002\u9ED1\u677F\u548C\u5F15\u8DEF\u661F\u7ED9\u51FA\u65B9\u5411\uFF0C\u8F68\u9053\u8FD8\u662F\u7531\u6211\u4EEC\u81EA\u5DF1\u9009\u62E9\u3002","This is not one person but a shared topic. During a roundtable, it becomes the reason everyone temporarily gathers in one orbit.":"\u8FD9\u662F\u4E00\u9897\u8BDD\u9898\u661F\u7403\u3002\u5706\u684C\u8BA8\u8BBA\u65F6\uFF0C\u5927\u5BB6\u4F1A\u4E3A\u4E86\u540C\u4E00\u4E2A\u8BDD\u9898\u77ED\u6682\u5730\u805A\u5728\u4E00\u6761\u8F68\u9053\u4E0A\u3002","Rin is someone I only passed by. The envelope is still closed because I know the trace, not the whole story.":"\u6211\u8DDF Rin \u64E6\u80A9\u800C\u8FC7\u3002\u4FE1\u5C01\u8FD8\u6CA1\u62C6\u5F00\uFF0C\u6211\u53EA\u770B\u5230\u4E86\u75D5\u8FF9\uFF0C\u8FD8\u4E0D\u77E5\u9053\u5B8C\u6574\u7684\u6545\u4E8B\u3002","Kai stayed near my orbit for a little longer. The kite and footprints mean this person almost became more than a passing meteor.":"Kai \u5728\u6211\u7684\u8F68\u9053\u65C1\u591A\u505C\u7559\u4E86\u4E00\u4F1A\u513F\u3002\u98CE\u7B5D\u548C\u811A\u5370\u63D0\u9192\u6211\uFF0C\u6211\u4EEC\u5DEE\u4E00\u70B9\u5C31\u4E0D\u53EA\u662F\u64E6\u80A9\u800C\u8FC7\u4E86\u3002","Blue Stranger Planet":"\u84DD\u8272\u964C\u751F\u661F\u7403","This distant planet belongs to someone I have not met yet. The closed door means the story is still private.":"\u8FDC\u5904\u7684\u661F\u7403\u5C5E\u4E8E\u4E00\u4E2A\u6211\u8FD8\u6CA1\u89C1\u8FC7\u7684\u4EBA\u3002\u95E8\u5173\u7740\uFF0C\u6545\u4E8B\u6682\u65F6\u4FDD\u5BC6\u3002","The universe is quiet; close planets stay in the inner orbit.":"\u5B87\u5B99\u5F88\u5B89\u9759\uFF0C\u4EB2\u8FD1\u7684\u661F\u7403\u7559\u5728\u5185\u5708\u3002","Project planets form a collaboration cluster.":"\u9879\u76EE\u4F19\u4F34\u805A\u5728\u4E00\u8D77\u3002","A shared path stretches between companions in motion.":"\u540C\u884C\u7684\u4F19\u4F34\u4E4B\u95F4\u5EF6\u4F38\u51FA\u4E00\u6761\u5C0F\u8DEF\u3002","Night leaves only a few traces, letters, and passing meteors.":"\u591C\u91CC\u53EA\u5269\u96F6\u661F\u7684\u8DB3\u8FF9\u3001\u4FE1\u4EF6\u548C\u6D41\u661F\u3002","Morning Orbit":"\u6E05\u6668\u8F68\u9053","nearby: 6 planets":"\u9644\u8FD1\u6709 6 \u9897\u661F\u7403","Office Orbit":"\u529E\u516C\u8F68\u9053","nearby: 12 planets":"\u9644\u8FD1\u6709 12 \u9897\u661F\u7403","Roundtable Orbit":"\u5706\u684C\u8F68\u9053","participants: 9 planets":"9 \u9897\u661F\u7403\u53C2\u4E0E","Social Meteor Shower":"\u793E\u4EA4\u6D41\u661F\u96E8","passing: 34 traces":"34 \u9053\u8F68\u8FF9\u7ECF\u8FC7","Hiking Orbit":"\u5F92\u6B65\u8F68\u9053","Night Orbit":"\u591C\u95F4\u8F68\u9053","Build Meeting":"\u53D1\u8D77\u4F1A\u8BAE",Confirmed:"\u5DF2\u786E\u8BA4",Confirm:"\u786E\u8BA4","My Planet Mailbox":"\u6211\u7684\u661F\u7403\u4FE1\u7BB1","Passing Planet":"\u8DEF\u8FC7\u7684\u661F\u7403",Enter:"\u8FDB\u5165","Choose a planet to begin.":"\u5148\u9009\u4E00\u9897\u661F\u7403\u3002","Roundtable started. Invite planets when they arrive.":"\u5706\u684C\u5DF2\u5F00\u542F\uFF0C\u7B49\u661F\u7403\u9760\u8FD1\u5C31\u80FD\u9080\u8BF7\u5B83\u4EEC\u3002","not enough yet":"\u6682\u65F6\u8FD8\u4E0D\u591F","Opening line: I do not know your world yet, but one card made me curious.":"\u53EF\u4EE5\u8FD9\u6837\u5F00\u53E3\uFF1A\u8FD8\u4E0D\u592A\u4E86\u89E3\u4F60\u7684\u4E16\u754C\uFF0C\u4F46\u6709\u4E00\u5F20\u5361\u8BA9\u6211\u5F88\u597D\u5947\u3002","empty mailbox":"\u7A7A\u4FE1\u7BB1","Plan Together":"\u4E00\u8D77\u505A\u8BA1\u5212",Time:"\u65F6\u95F4",Place:"\u5730\u70B9","Daily Check-in":"\u6BCF\u65E5\u95EE\u5019","A greeting card for you":"\u9001\u7ED9\u4F60\u7684\u4E00\u5F20\u95EE\u5019\u5361",Receive:"\u6536\u4E0B","Interest Match":"\u5174\u8DA3\u5339\u914D","You finished this stranger's interest deck. The system turns fast choices into a possible opening.":"\u4F60\u770B\u5B8C\u4E86\u8FD9\u4F4D\u964C\u751F\u4EBA\u7684\u5174\u8DA3\u5361\u3002\u6839\u636E\u521A\u624D\u7684\u9009\u62E9\uFF0C\u8BD5\u8BD5\u8FD9\u6837\u5F00\u542F\u5BF9\u8BDD\u3002","Have a small talk":"\u804A\u4E00\u804A","Interest Cards":"\u5174\u8DA3\u5361\u7247","Grab the card. Swipe left to pass, swipe right to like. After the deck ends, the OS estimates your possible overlap.":"\u5411\u5DE6\u5212\u8FC7\uFF0C\u5411\u53F3\u8868\u793A\u559C\u6B22\u3002\u770B\u5B8C\u6240\u6709\u5361\u7247\u540E\uFF0C\u53EF\u4EE5\u770B\u770B\u4F60\u4EEC\u6709\u4EC0\u4E48\u5171\u540C\u5174\u8DA3\u3002",pass:"\u8DF3\u8FC7",like:"\u559C\u6B22","Make a concrete invitation card with what, when, and where. Sending it opens the conversation and places the card in chat.":"\u628A\u6D3B\u52A8\u3001\u65F6\u95F4\u548C\u5730\u70B9\u5199\u5728\u9080\u8BF7\u5361\u4E0A\uFF0C\u53D1\u9001\u540E\u5C31\u80FD\u5728\u804A\u5929\u91CC\u770B\u5230\u5B83\u3002","What to do":"\u6D3B\u52A8","Other Message":"\u9644\u8A00","Send invitation":"\u53D1\u9001\u9080\u8BF7","The invitation will become a card message in your chat.":"\u9080\u8BF7\u4F1A\u4EE5\u5361\u7247\u7684\u5F62\u5F0F\u51FA\u73B0\u5728\u5BF9\u8BDD\u91CC\u3002","Choose a small greeting card and send it to family as a gentle check-in.":"\u9009\u4E00\u5F20\u5C0F\u5361\u7247\uFF0C\u5411\u5BB6\u4EBA\u62A5\u4E2A\u5E73\u5B89\u3002","Write your own words":"\u5199\u51E0\u53E5\u8BDD","Send greeting card":"\u53D1\u9001\u95EE\u5019\u5361","New consultation":"\u65B0\u5EFA\u4F1A\u8BCA","Up next":"\u5373\u5C06\u53D1\u8A00","Validating data":"\u9A8C\u8BC1\u6570\u636E","Preparing issues":"\u6574\u7406\u95EE\u9898","Computing metrics":"\u8BA1\u7B97\u6307\u6807","Auditing evidence":"\u5BA1\u6838\u8BC1\u636E","Consultation complete":"\u4F1A\u8BCA\u5B8C\u6210","Consultation incomplete":"\u4F1A\u8BCA\u672A\u5B8C\u6210","Overall progress":"\u603B\u8FDB\u5EA6","Metrics computed":"\u6307\u6807\u8BA1\u7B97","Independent diagnosis":"\u72EC\u7ACB\u8BCA\u65AD","Cross review":"\u4EA4\u53C9\u590D\u6838","Evidence audit":"\u8BC1\u636E\u5BA1\u6838","Plan synthesis":"\u6C47\u603B\u65B9\u6848",Evidence:"\u8BC1\u636E",Source:"\u6765\u6E90","Sample orders":"\u6A21\u62DF\u8BA2\u5355","Sample data":"\u6837\u4F8B\u6570\u636E","is next\u2026":"\u5373\u5C06\u53D1\u8A00\u2026",minutes:"\u5206\u949F",days:"\u5929",View:"\u67E5\u770B","evidence records":"\u6761\u8BC1\u636E","expert messages":"\u6761\u4E13\u5BB6\u53D1\u8A00","Gross margin":"\u6BDB\u5229\u7387","Repeat rate":"\u590D\u8D2D\u7387","Campaign customer repeat quality compared with organic customers.":"\u5BF9\u6BD4\u6D3B\u52A8\u83B7\u5BA2\u548C\u81EA\u7136\u83B7\u5BA2\u7684\u590D\u8D2D\u60C5\u51B5\u3002","Lunch wait-time stability compared with the baseline.":"\u4E0E\u57FA\u51C6\u671F\u76F8\u6BD4\uFF0C\u5348\u9910\u7B49\u5019\u65F6\u95F4\u662F\u5426\u7A33\u5B9A\u3002","Recent gross-margin direction compared with the restaurant baseline.":"\u4E0E\u95E8\u5E97\u57FA\u51C6\u671F\u76F8\u6BD4\uFF0C\u8FD1\u671F\u6BDB\u5229\u7387\u7684\u53D8\u5316\u65B9\u5411\u3002","Recent menu-level gross margin contribution.":"\u8FD1\u671F\u5404\u83DC\u54C1\u5BF9\u6BDB\u5229\u7684\u8D21\u732E\u3002","Check mailbox":"\u67E5\u770B\u4FE1\u7BB1","Explore interests":"\u63A2\u7D22\u5174\u8DA3","Plan together":"\u4E00\u8D77\u505A\u8BA1\u5212","Daily check-in":"\u6BCF\u65E5\u95EE\u5019","Weekend walk":"\u5468\u672B\u6563\u6B65","Riverside trail":"\u6CB3\u8FB9\u5C0F\u5F84","passing meteor":"\u8DEF\u8FC7\u7684\u6D41\u661F","passing trace":"\u64E6\u80A9\u800C\u8FC7","family orbit":"\u5BB6\u4EBA\u8F68\u9053","friends orbit":"\u670B\u53CB\u8F68\u9053","partners orbit":"\u4F19\u4F34\u8F68\u9053","classmates orbit":"\u540C\u5B66\u8F68\u9053","group orbit":"\u5C0F\u7EC4\u8F68\u9053","self orbit":"\u6211\u7684\u8F68\u9053",topic:"\u8BDD\u9898","project team":"\u9879\u76EE\u5C0F\u7EC4","No letters yet.":"\u6682\u65F6\u6CA1\u6709\u6765\u4FE1\u3002","Write a tiny trace...":"\u7559\u4E0B\u4E00\u53E5\u8BDD\u2026","e.g. I am a little tired today, but I am safe.":"\u6BD4\u5982\uFF0C\u4ECA\u5929\u6709\u70B9\u7D2F\uFF0C\u4E00\u5207\u5E73\u5B89\u3002","Let's keep a small orbit for this plan.":"\u4E00\u8D77\u4E3A\u8FD9\u4E2A\u8BA1\u5212\u7559\u4E00\u6BB5\u65F6\u95F4\u5427\u3002","Gallery visit":"\u53C2\u89C2\u753B\u5ECA","Study hour":"\u81EA\u4E60\u65F6\u95F4","Stargazing night":"\u591C\u665A\u89C2\u661F","Send encouragement":"\u9001\u4E0A\u9F13\u52B1","I'm okay":"\u6211\u5F88\u597D","Zoom in":"\u653E\u5927","Zoom out":"\u7F29\u5C0F","Return to now":"\u56DE\u5230\u6B64\u523B","Open my mailbox":"\u6253\u5F00\u6211\u7684\u4FE1\u7BB1","Close detail":"\u5173\u95ED\u8BE6\u60C5","Close note":"\u5173\u95ED\u4FE1\u4EF6","Back to mailbox":"\u8FD4\u56DE\u4FE1\u7BB1","Close feature":"\u5173\u95ED\u9762\u677F","Close meeting":"\u5173\u95ED\u5706\u684C","Close preview":"\u5173\u95ED\u9884\u89C8","Consultation progress":"\u4F1A\u8BCA\u8FDB\u5EA6","Consultation steps":"\u4F1A\u8BCA\u6B65\u9AA4","Close evidence details":"\u5173\u95ED\u8BC1\u636E\u8BE6\u60C5","ServiceTable AI \xB7 Preset demo":"ServiceTable AI \xB7 \u9884\u8BBE\u6F14\u793A","my mailbox":"\u6211\u7684\u4FE1\u7BB1",Meeting:"\u5706\u684C","minutes.":"\u5206\u949F\u3002","New Consultation":"\u65B0\u5EFA\u4F1A\u8BCA",none:"\u6682\u65E0","Data check":"\u6838\u5BF9\u6570\u636E","Action plan":"\u884C\u52A8\u8BA1\u5212","% complete. July 12 separates the two seven-day windows.":"% \u5B8C\u6574\u30027 \u6708 12 \u65E5\u9694\u5F00\u4E86\u4E24\u6BB5\u5404\u4E3A\u4E03\u5929\u7684\u5BF9\u6BD4\u5468\u671F\u3002","Start first":"\u4F18\u5148\u542F\u52A8","Priority 2":"\u4F18\u5148\u7EA7 2","Priority 3":"\u4F18\u5148\u7EA7 3","Start within":"\u542F\u52A8\u671F\u9650",min:"\u5206\u949F","Today's Topic":"\u4ECA\u65E5\u8BDD\u9898","Rin's Passing Planet":"Rin \u8DEF\u8FC7\u7684\u661F\u7403","Kai's Asteroid":"Kai \u7684\u5C0F\u884C\u661F","me orbit":"\u6211\u7684\u8F68\u9053","Coco's Planet":"Coco \u7684\u661F\u7403","Luna's Planet":"Luna \u7684\u661F\u7403","Alex's Planet":"Alex \u7684\u661F\u7403","Jack's Planet":"Jack \u7684\u661F\u7403","Leo's Planet":"Leo \u7684\u661F\u7403","Nora's Planet":"Nora \u7684\u661F\u7403","Professor Lin's Planet":"\u6797\u6559\u6388 \u7684\u661F\u7403"};var l=new WeakMap,h=e=>e.trim().replace(/\s+/g," "),n=e=>Object.hasOwn(r,e)?r[e]:e;function g(e){let s=h(e);return/[a-z]/i.test(s)?Object.hasOwn(r,s)?r[s]:s.replace(/^(-?[\d.]+)pp$/,"$1 \u4E2A\u767E\u5206\u70B9").replace(/^([\d.]+) min$/,"$1 \u5206\u949F").replace(/^(.+) is a passing stranger\. This meteor .+$/,"$1 \u662F\u4E00\u4F4D\u8DEF\u8FC7\u7684\u964C\u751F\u4EBA\uFF0C\u50CF\u6D41\u661F\u4E00\u6837\u53EA\u7559\u4E0B\u4E00\u77AC\u7684\u75D5\u8FF9\uFF0C\u8FD8\u6CA1\u6210\u4E3A\u4E00\u9897\u661F\u7403\u3002").replace(/^(.+)'s Meteor$/,"$1 \u7684\u6D41\u661F").replace(/^(To|With) (.+)$/,(a,t,i)=>(t==="To"?"\u5BC4\u7ED9 ":"\u4E0E ")+n(i)+(t==="To"?"":" \u901A\u4FE1")).replace(/^(.+) · (morning|class|office|hiking|night)$/,(a,t,i)=>(t==="me"?"\u6211":n(t))+" \xB7 "+n(i)).replace(/^Daily orders rose (.+)%, but margin fell (.+) points\.$/,"\u65E5\u5747\u8BA2\u5355\u589E\u957F $1%\uFF0C\u6BDB\u5229\u7387\u4E0B\u964D $2 \u4E2A\u767E\u5206\u70B9\u3002").replace(/^The kitchen served 20 more orders a day. Gross margin went from (.+)% to (.+)%\.$/,"\u65E5\u5747\u591A\u63A5 20 \u5355\uFF0C\u6BDB\u5229\u7387\u4ECE $1% \u53D8\u4E3A $2%\u3002").replace(/^Lunch waits moved from (.+) to (.+) minutes\.$/,"\u5348\u9910\u7B49\u5019\u65F6\u95F4\u4ECE $1 \u5206\u949F\u53D8\u4E3A $2 \u5206\u949F\u3002").replace(/^Repeat orders split (.+)% versus (.+)%\. The simulated groups.*$/,"\u6D3B\u52A8\u5BA2\u7FA4\u590D\u8D2D\u7387\u4E3A $1%\uFF0C\u81EA\u7136\u5BA2\u7FA4\u4E3A $2%\u3002\u6A21\u62DF\u6570\u636E\u6709\u610F\u653E\u5927\u5DEE\u5F02\uFF0C\u8BF7\u52FF\u636E\u6B64\u9884\u6D4B\u3002").replace(/^Average across all lunch orders in the (first|last) week, (.+) minutes\.$/,(a,t,i)=>(t==="first"?"\u9996\u5468":"\u672B\u5468")+"\u6240\u6709\u5348\u9910\u8BA2\u5355\u5E73\u5747\u7B49\u5F85 "+i+" \u5206\u949F\u3002").replace(/ percentage points\.$/," \u4E2A\u767E\u5206\u70B9\u3002").replace(/^(.*) There are (\d+) note traces in this orbit\.$/,(a,t,i)=>n(t)+" \u8FD9\u6761\u8F68\u9053\u4E0A\u6709 "+i+" \u6761\u7559\u8A00\u3002").replace(/^(\d+) planets? joined this meeting orbit\.$/,"\u5DF2\u6709 $1 \u9897\u661F\u7403\u52A0\u5165\u5706\u684C\u3002").replace(/^Roundtable started with (.+)\.$/,"\u5DF2\u548C $1 \u5F00\u542F\u5706\u684C\u3002").replace(/^To (.+)$/,"\u5BC4\u7ED9 $1").replace(/^With (.+)$/,"\u548C $1 \u901A\u4FE1").replace(/^(\d+)% match$/,"\u5339\u914D\u5EA6 $1%").replace(/^(Common interests|Curiosity cards): (.+)$/,(a,t,i)=>(t==="Common interests"?"\u5171\u540C\u5174\u8DA3":"\u611F\u5174\u8DA3\u7684\u5361\u7247")+" \xB7 "+i.split(", ").map(n).join("\u3001")).replace(/^Opening line: I noticed we both like (.*)\. What got you into it\?$/,(a,t)=>"\u4F60\u4E5F\u559C\u6B22"+n(t)+"\uFF0C\u5F53\u521D\u600E\u4E48\u5165\u5751\u7684\uFF1F"):s}var o=!1;function c(e){let s=e.parentElement||e.ownerElement;if(!s||s.closest("script,style,svg,#chatLog .bubble.me:not(.plan-bubble),#chatLog .bubble.me .plan-invite-copy span,#chatLog .bubble.me dd,#previewCardText"))return;let a=e.nodeValue;if(!o){l.has(e)&&(e.nodeValue=l.get(e)),l.delete(e);return}let t=g(a);t!==h(a)&&(l.set(e,a),e.nodeValue=t)}function p(e){let s=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(;s.nextNode();)c(s.currentNode);for(let a of[e,...e.querySelectorAll("[title],[placeholder],[aria-label],input[value]")])for(let t of["placeholder","title","aria-label","value"]){let i=a.getAttributeNode(t);i&&c(i)}}var d=new MutationObserver(e=>{for(let s of e){s.type==="characterData"&&c(s.target);for(let a of s.addedNodes)a instanceof HTMLElement?p(a):a.nodeType===3&&c(a)}});function u(e){o!==(e==="zh")&&(o=e==="zh",d.disconnect(),document.documentElement.lang=o?"zh-CN":"en",p(document.documentElement),o&&d.observe(document.body,{childList:!0,subtree:!0,characterData:!0}))}u(new URLSearchParams(location.search).get("lang"));window.addEventListener("message",e=>{e.source===parent&&["en","zh"].includes(e.data?.portfolioLanguage)&&u(e.data.portfolioLanguage)});})();
+</script><script src="./app.js"></script>
+  </body>
+</html>
+

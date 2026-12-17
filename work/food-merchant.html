@@ -1,0 +1,598 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f6"><title>Food Merchant | Jerry Li</title><meta name="description" content="Orders can grow while margins shrink. After visiting a family kitchen in Hangzhou, I designed an AI tool that helps owners compare sales and costs, investigate a dip in margin and decide whether to change a menu or a promotion."><meta property="og:title" content="Food Merchant | Jerry Li"><meta property="og:description" content="Orders can grow while margins shrink. After visiting a family kitchen in Hangzhou, I designed an AI tool that helps owners compare sales and costs, investigate a dip in margin and decide whether to change a menu or a promotion."><meta property="og:type" content="website"><link rel="icon" href="../orbit.svg" type="image/svg+xml"><link rel="stylesheet" href="../site.css"><script>
+      const root = document.documentElement;
+      const requested = new URLSearchParams(location.search).get('lang');
+      let lang = requested === 'zh' || requested === 'en' ? requested : null;
+      try {
+        lang ||= localStorage.getItem('portfolio-lang') || sessionStorage.getItem('portfolio-ip-lang');
+      } catch {}
+      if (lang === 'zh') root.lang = 'zh-CN';
+      if (lang !== 'zh' && lang !== 'en') root.dataset.detectLanguage = '';
+      if (location.protocol === 'file:') document.documentElement.classList.add('local-entry');
+      else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const motion = document.createElement('style');
+        motion.textContent = '@view-transition{navigation:auto}';
+        document.head.append(motion);
+      }
+    </script><script src="../site.js" defer></script><style>svg[data-astro-cid-6addbvcs]{pointer-events:none;flex:none;display:block}
+</style></head><body class="detail" id="top"><a class="skip" href="#main">Skip to content</a><header id="mast"><a class="wordmark" href="../index.html" aria-label="Jerry Li home"><img width="32" height="32" src="../orbit.svg" alt="">Jerry Li</a><nav id="nav" aria-label="Main"><a class="line-link" href="../work.html">Work</a><a class="line-link" href="../ui-gallery.html">UI Gallery</a><a class="line-link" href="../index.html#approach">Approach</a><a class="line-link" href="../index.html#about">About</a><a class="line-link" href="#contact">Contact</a></nav><div class="top-actions"><button id="language" type="button" role="switch" aria-checked="false" aria-label="中文 / English"><span>EN</span><span>ZN</span></button><a class="resume" target="_blank" rel="noopener" href="../jerry-li-resume.pdf">Résumé <svg class="arrow to-up-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button></div></header><main id="main"><article id="article" data-project="food-merchant" style="--paper:#fae5cf;--ink:#893810;--poster:cover-food-merchant"><div class="read-progress"></div><div class="study-head pad"><div class="study-intro"><a href="../work.html" class="back"><svg class="arrow to-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg> Work index</a><div class="eyebrow">Case study / Prototype  / 7 min read</div><h1>Food Merchant</h1><h2>How can a restaurant owner put sales data to work?</h2><p>Orders can grow while margins shrink. After visiting a family kitchen in Hangzhou, I designed an AI tool that helps owners compare sales and costs, investigate a dip in margin and decide whether to change a menu or a promotion.</p><div class="study-actions"><a class="text-action lp-link" href="#merchant-demo">Try the AI demo <svg class="arrow to-down round" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a class="text-action lp-link" href="#wukong-skill">Wukong Skill <svg class="arrow to-down round" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a class="text-action ui-jump" href="#ui-showcase">View UI <svg class="arrow to-down round" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a class="text-action try" href="#demo-evidence">Trace a recommendation <svg class="arrow to-down round" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a></div></div><div class="hero-image"><img data-fit="1.25 1.46" src="../media/food-merchant/cover.webp-1900.webp" srcset="../media/food-merchant/cover.webp-520.webp 520w, ../media/food-merchant/cover.webp-1040.webp 1040w, ../media/food-merchant/cover.webp-1900.webp 1900w" width="1900" height="1425" alt="A conversation with the owner across a table in the kitchen" fetchpriority="high" sizes="(max-width:880px) 100vw, 50vw"></div><dl class="specs"><div><dt class="eyebrow">My role</dt><dd>Field research, product design and agent workflow</dd></div><div><dt class="eyebrow">Team</dt><dd>Independent project</dd></div><div><dt class="eyebrow">Focus</dt><dd>Restaurant analytics / AI agents</dd></div></dl></div><section id="ui-showcase" class="ui-collection pad" style="--paper:#fae5cf;--ink:#893810;--poster:cover-food-merchant" data-collection="food-merchant" data-title="Food Merchant" data-ai="true" aria-labelledby="ui-showcase-title"><div class="ui-heading"><h2 id="ui-showcase-title" tabindex="-1">UI <em>Showcase.</em></h2><span class="eyebrow ui-total" aria-live="polite">22 screens</span></div><div class="ui-filters" role="group" aria-label="Filter screens by feature"><button type="button" data-group="All" aria-pressed="true">All</button><button type="button" data-group="For owners" aria-pressed="false">For owners</button><button type="button" data-group="AI review" aria-pressed="false">AI review</button><button type="button" data-group="For diners" aria-pressed="false">For diners</button><button type="button" data-group="Wireframes" aria-pressed="false">Wireframes</button><button type="button" data-group="Early concepts" aria-pressed="false">Early concepts</button></div><div class="ui-grid ui-merchant-row" id="ui-showcase-grid"><button type="button" class="ui-shot" data-device="Mobile" data-function="For owners" data-label="Report notification" aria-label="Enlarge Food Merchant — Report notification" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/ui-remind.webp-657.webp" srcset="../media/food-merchant/ui-remind.webp-144.webp 144w, ../media/food-merchant/ui-remind.webp-360.webp 360w, ../media/food-merchant/ui-remind.webp-640.webp 640w, ../media/food-merchant/ui-remind.webp-657.webp 657w" width="657" height="1358" loading="lazy" decoding="async" alt="Report notification" draggable="false" sizes="(max-width:680px) 40vw, (min-width:1560px) 260px, 19vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">01</span><span>Report notification</span></span></button><button type="button" class="ui-shot" data-device="Mobile" data-function="For owners" data-pick="true" data-label="Weekly report" aria-label="Enlarge Food Merchant — Weekly report" aria-haspopup="dialog"><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/weekly.webp-795.webp" srcset="../media/food-merchant/weekly.webp-144.webp 144w, ../media/food-merchant/weekly.webp-360.webp 360w, ../media/food-merchant/weekly.webp-640.webp 640w, ../media/food-merchant/weekly.webp-795.webp 795w" width="795" height="1440" loading="lazy" decoding="async" alt="Weekly report" draggable="false" sizes="(max-width:680px) 40vw, (min-width:1560px) 260px, 19vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">02</span><span>Weekly report</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="For owners" data-pick="true" data-label="Restaurant dashboard" aria-label="Enlarge Food Merchant — Restaurant dashboard" aria-haspopup="dialog"><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/dashboard.webp-1900.webp" srcset="../media/food-merchant/dashboard.webp-144.webp 144w, ../media/food-merchant/dashboard.webp-360.webp 360w, ../media/food-merchant/dashboard.webp-640.webp 640w, ../media/food-merchant/dashboard.webp-1040.webp 1040w, ../media/food-merchant/dashboard.webp-1900.webp 1900w" width="1900" height="1144" loading="lazy" decoding="async" alt="Restaurant dashboard" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">03</span><span>Restaurant dashboard</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="For owners" data-label="Compare expansion options" aria-label="Enlarge Food Merchant — Compare expansion options" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/ui-ideas.webp-1958.webp" srcset="../media/food-merchant/ui-ideas.webp-144.webp 144w, ../media/food-merchant/ui-ideas.webp-360.webp 360w, ../media/food-merchant/ui-ideas.webp-640.webp 640w, ../media/food-merchant/ui-ideas.webp-1040.webp 1040w, ../media/food-merchant/ui-ideas.webp-1958.webp 1958w" width="1958" height="1179" loading="lazy" decoding="async" alt="Compare expansion options" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">04</span><span>Compare expansion options</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="For owners" data-label="Fitness district analysis" aria-label="Enlarge Food Merchant — Fitness district analysis" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/analysis.webp-1920.webp" srcset="../media/food-merchant/analysis.webp-144.webp 144w, ../media/food-merchant/analysis.webp-360.webp 360w, ../media/food-merchant/analysis.webp-640.webp 640w, ../media/food-merchant/analysis.webp-1040.webp 1040w, ../media/food-merchant/analysis.webp-1920.webp 1920w" width="1920" height="1155" loading="lazy" decoding="async" alt="Fitness district analysis" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">05</span><span>Fitness district analysis</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="AI review" data-label="Start a review" aria-label="Enlarge Food Merchant — Start a review" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-screen-image="true" src="../media/food-merchant/board.webp-1920.webp" srcset="../media/food-merchant/board.webp-144.webp 144w, ../media/food-merchant/board.webp-360.webp 360w, ../media/food-merchant/board.webp-640.webp 640w, ../media/food-merchant/board.webp-1040.webp 1040w, ../media/food-merchant/board.webp-1920.webp 1920w" width="1920" height="1162" loading="lazy" decoding="async" alt="Start a review" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">06</span><span>Start a review</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="AI review" data-label="Check the data" aria-label="Enlarge Food Merchant — Check the data" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/upload.webp-1920.webp" srcset="../media/food-merchant/upload.webp-144.webp 144w, ../media/food-merchant/upload.webp-360.webp 360w, ../media/food-merchant/upload.webp-640.webp 640w, ../media/food-merchant/upload.webp-1040.webp 1040w, ../media/food-merchant/upload.webp-1920.webp 1920w" width="1920" height="1044" loading="lazy" decoding="async" alt="Check the data" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">07</span><span>Check the data</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="AI review" data-label="Expert review in progress" aria-label="Enlarge Food Merchant — Expert review in progress" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/runs.webp-1920.webp" srcset="../media/food-merchant/runs.webp-144.webp 144w, ../media/food-merchant/runs.webp-360.webp 360w, ../media/food-merchant/runs.webp-640.webp 640w, ../media/food-merchant/runs.webp-1040.webp 1040w, ../media/food-merchant/runs.webp-1920.webp 1920w" width="1920" height="1241" loading="lazy" decoding="async" alt="Expert review in progress" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">08</span><span>Expert review in progress</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="AI review" data-label="Read the analyst’s notes" aria-label="Enlarge Food Merchant — Read the analyst’s notes" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/review.webp-1500.webp" srcset="../media/food-merchant/review.webp-144.webp 144w, ../media/food-merchant/review.webp-360.webp 360w, ../media/food-merchant/review.webp-640.webp 640w, ../media/food-merchant/review.webp-1040.webp 1040w, ../media/food-merchant/review.webp-1500.webp 1500w" width="1500" height="904" loading="lazy" decoding="async" alt="Read the analyst’s notes" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">09</span><span>Read the analyst’s notes</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="AI review" data-pick="true" data-label="Business consultation report" aria-label="Enlarge Food Merchant — Business consultation report" aria-haspopup="dialog"><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/report.webp-1850.webp" srcset="../media/food-merchant/report.webp-144.webp 144w, ../media/food-merchant/report.webp-360.webp 360w, ../media/food-merchant/report.webp-640.webp 640w, ../media/food-merchant/report.webp-1040.webp 1040w, ../media/food-merchant/report.webp-1850.webp 1850w" width="1850" height="975" loading="lazy" decoding="async" alt="Business consultation report" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">10</span><span>Business consultation report</span></span></button><button type="button" class="ui-shot" data-device="Mobile" data-function="For diners" data-label="Lunch check-in" aria-label="Enlarge Food Merchant — Lunch check-in" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/shop.webp-657.webp" srcset="../media/food-merchant/shop.webp-144.webp 144w, ../media/food-merchant/shop.webp-360.webp 360w, ../media/food-merchant/shop.webp-640.webp 640w, ../media/food-merchant/shop.webp-657.webp 657w" width="657" height="1358" loading="lazy" decoding="async" alt="Lunch check-in" draggable="false" sizes="(max-width:680px) 40vw, (min-width:1560px) 260px, 19vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">11</span><span>Lunch check-in</span></span></button><button type="button" class="ui-shot" data-device="Mobile" data-function="For diners" data-label="Personalized shortlist" aria-label="Enlarge Food Merchant — Personalized shortlist" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/shopper.webp-657.webp" srcset="../media/food-merchant/shopper.webp-144.webp 144w, ../media/food-merchant/shopper.webp-360.webp 360w, ../media/food-merchant/shopper.webp-640.webp 640w, ../media/food-merchant/shopper.webp-657.webp 657w" width="657" height="1358" loading="lazy" decoding="async" alt="Personalized shortlist" draggable="false" sizes="(max-width:680px) 40vw, (min-width:1560px) 260px, 19vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">12</span><span>Personalized shortlist</span></span></button><button type="button" class="ui-shot" data-device="Mobile" data-function="For diners" data-label="Menu and add-ons" aria-label="Enlarge Food Merchant — Menu and add-ons" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/object.webp-822.webp" srcset="../media/food-merchant/object.webp-144.webp 144w, ../media/food-merchant/object.webp-360.webp 360w, ../media/food-merchant/object.webp-640.webp 640w, ../media/food-merchant/object.webp-822.webp 822w" width="822" height="1700" loading="lazy" decoding="async" alt="Menu and add-ons" draggable="false" sizes="(max-width:680px) 40vw, (min-width:1560px) 260px, 19vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">13</span><span>Menu and add-ons</span></span></button><button type="button" class="ui-shot" data-device="Mobile" data-function="Wireframes" data-label="Ask the assistant" aria-label="Enlarge Food Merchant — Ask the assistant" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-screen-image="true" src="../media/food-merchant/requests.webp-773.webp" srcset="../media/food-merchant/requests.webp-144.webp 144w, ../media/food-merchant/requests.webp-360.webp 360w, ../media/food-merchant/requests.webp-640.webp 640w, ../media/food-merchant/requests.webp-773.webp 773w" width="773" height="1680" loading="lazy" decoding="async" alt="Ask the assistant" draggable="false" sizes="(max-width:680px) 40vw, (min-width:1560px) 260px, 19vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">14</span><span>Ask the assistant</span></span></button><button type="button" class="ui-shot" data-device="Mobile" data-function="Wireframes" data-label="Browse restaurants" aria-label="Enlarge Food Merchant — Browse restaurants" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-screen-image="true" src="../media/food-merchant/alternatives.webp-773.webp" srcset="../media/food-merchant/alternatives.webp-144.webp 144w, ../media/food-merchant/alternatives.webp-360.webp 360w, ../media/food-merchant/alternatives.webp-640.webp 640w, ../media/food-merchant/alternatives.webp-773.webp 773w" width="773" height="1680" loading="lazy" decoding="async" alt="Browse restaurants" draggable="false" sizes="(max-width:680px) 40vw, (min-width:1560px) 260px, 19vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">15</span><span>Browse restaurants</span></span></button><button type="button" class="ui-shot" data-device="Mobile" data-function="Wireframes" data-label="Filter by need" aria-label="Enlarge Food Merchant — Filter by need" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-screen-image="true" src="../media/food-merchant/ui-needs.webp-804.webp" srcset="../media/food-merchant/ui-needs.webp-144.webp 144w, ../media/food-merchant/ui-needs.webp-360.webp 360w, ../media/food-merchant/ui-needs.webp-640.webp 640w, ../media/food-merchant/ui-needs.webp-804.webp 804w" width="804" height="1748" loading="lazy" decoding="async" alt="Filter by need" draggable="false" sizes="(max-width:680px) 40vw, (min-width:1560px) 260px, 19vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">16</span><span>Filter by need</span></span></button><button type="button" class="ui-shot" data-device="Mobile" data-function="Wireframes" data-label="Choose a dish" aria-label="Enlarge Food Merchant — Choose a dish" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-screen-image="true" src="../media/food-merchant/ui-menu.webp-804.webp" srcset="../media/food-merchant/ui-menu.webp-144.webp 144w, ../media/food-merchant/ui-menu.webp-360.webp 360w, ../media/food-merchant/ui-menu.webp-640.webp 640w, ../media/food-merchant/ui-menu.webp-804.webp 804w" width="804" height="1748" loading="lazy" decoding="async" alt="Choose a dish" draggable="false" sizes="(max-width:680px) 40vw, (min-width:1560px) 260px, 19vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">17</span><span>Choose a dish</span></span></button><button type="button" class="ui-shot" data-device="Mobile" data-function="Wireframes" data-label="Weekly summary" aria-label="Enlarge Food Merchant — Weekly summary" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-screen-image="true" src="../media/food-merchant/meal.webp-773.webp" srcset="../media/food-merchant/meal.webp-144.webp 144w, ../media/food-merchant/meal.webp-360.webp 360w, ../media/food-merchant/meal.webp-640.webp 640w, ../media/food-merchant/meal.webp-773.webp 773w" width="773" height="1680" loading="lazy" decoding="async" alt="Weekly summary" draggable="false" sizes="(max-width:680px) 40vw, (min-width:1560px) 260px, 19vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">18</span><span>Weekly summary</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="Wireframes" data-label="Business overview" aria-label="Enlarge Food Merchant — Business overview" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-screen-image="true" src="../media/food-merchant/ui-overview.webp-2000.webp" srcset="../media/food-merchant/ui-overview.webp-144.webp 144w, ../media/food-merchant/ui-overview.webp-360.webp 360w, ../media/food-merchant/ui-overview.webp-640.webp 640w, ../media/food-merchant/ui-overview.webp-1040.webp 1040w, ../media/food-merchant/ui-overview.webp-2000.webp 2000w" width="2000" height="1125" loading="lazy" decoding="async" alt="Business overview" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">19</span><span>Business overview</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="Wireframes" data-label="Compare recommendations" aria-label="Enlarge Food Merchant — Compare recommendations" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-screen-image="true" src="../media/food-merchant/ui-suggest.webp-2000.webp" srcset="../media/food-merchant/ui-suggest.webp-144.webp 144w, ../media/food-merchant/ui-suggest.webp-360.webp 360w, ../media/food-merchant/ui-suggest.webp-640.webp 640w, ../media/food-merchant/ui-suggest.webp-1040.webp 1040w, ../media/food-merchant/ui-suggest.webp-2000.webp 2000w" width="2000" height="1125" loading="lazy" decoding="async" alt="Compare recommendations" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">20</span><span>Compare recommendations</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="Wireframes" data-label="Explore a recommendation" aria-label="Enlarge Food Merchant — Explore a recommendation" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-screen-image="true" src="../media/food-merchant/ui-score.webp-2000.webp" srcset="../media/food-merchant/ui-score.webp-144.webp 144w, ../media/food-merchant/ui-score.webp-360.webp 360w, ../media/food-merchant/ui-score.webp-640.webp 640w, ../media/food-merchant/ui-score.webp-1040.webp 1040w, ../media/food-merchant/ui-score.webp-2000.webp 2000w" width="2000" height="1125" loading="lazy" decoding="async" alt="Explore a recommendation" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">21</span><span>Explore a recommendation</span></span></button><button type="button" class="ui-shot" data-device="Desktop" data-function="Early concepts" data-label="Store fit and next steps" aria-label="Enlarge Food Merchant — Store fit and next steps" aria-haspopup="dialog" hidden><span class="ui-frame"><img data-screen-image="true" src="../media/food-merchant/ui-street.webp-1920.webp" srcset="../media/food-merchant/ui-street.webp-144.webp 144w, ../media/food-merchant/ui-street.webp-360.webp 360w, ../media/food-merchant/ui-street.webp-640.webp 640w, ../media/food-merchant/ui-street.webp-1040.webp 1040w, ../media/food-merchant/ui-street.webp-1920.webp 1920w" width="1920" height="1080" loading="lazy" decoding="async" alt="Store fit and next steps" draggable="false" sizes="(max-width:680px) 92vw, (min-width:1560px) 880px, 52vw"><span class="ui-enlarge" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></span><span class="ui-caption"><span class="eyebrow">22</span><span>Store fit and next steps</span></span></button></div><div class="ui-foot"><button type="button" class="text-action ui-toggle" aria-expanded="false" aria-controls="ui-showcase-grid"><span>View all 22 screens</span><svg class="arrow to-down round" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></button><a href="../ui-gallery.html" class="text-action">UI Gallery <svg class="arrow to-right round" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a></div></section><section id="merchant-demo" class="pad prototype" aria-labelledby="prototype-title"><div class="lp-head"><h2 id="prototype-title">Try the <em>consultation.</em></h2><a href="../merchant/index.html" target="_blank" rel="noopener">Open in a new tab ↗</a></div><p>Start with the baseline. Then remove the storewide discount and see how the first recommendation changes.</p><div class="lp-window"><div class="lp-bar"><span>ServiceTable AI</span><button type="button" id="lp-reset">Restart</button><button type="button" id="lp-expand" hidden>Full screen</button></div><iframe loading="lazy" data-url="../merchant/index.html" title="ServiceTable AI interactive prototype"></iframe></div><p class="lp-note">This offline demo uses simulated orders and a scripted expert review. No uploads or live AI requests.</p></section><script>
+  {
+    const shell = document.querySelector('.lp-window');
+    const frame = shell.querySelector('iframe');
+    if (shell.closest('#merchant-demo')) frame.setAttribute('sandbox', 'allow-scripts');
+    else if (location.protocol !== 'file:') frame.setAttribute('sandbox', 'allow-scripts allow-forms');
+    frame.src = frame.dataset.url + (document.documentElement.lang === 'zh-CN' ? '?lang=zh' : '');
+    frame.addEventListener('load', () => {
+      frame.contentWindow.postMessage({portfolioLanguage: document.documentElement.lang === 'zh-CN' ? 'zh' : 'en'}, '*');
+    });
+    const expand = shell.querySelector('#lp-expand');
+    shell.querySelector('#lp-reset').onclick = () => {
+      frame.src = frame.getAttribute('src');
+    };
+    expand.hidden = !document.fullscreenEnabled;
+    expand.onclick = async () => {
+      try {
+        if (document.fullscreenElement === shell) await document.exitFullscreen();
+        else await shell.requestFullscreen();
+      } catch {
+        expand.hidden = true;
+      }
+    };
+    document.addEventListener('fullscreenchange', () => {
+      expand.textContent = document.fullscreenElement === shell ? 'Exit full screen' : 'Full screen';
+    });
+  }
+</script><style>
+  .study-actions .lp-link {
+    margin-top: 18px;
+    color: var(--ink);
+  }
+  .prototype {
+    scroll-margin-top: 20px;
+    padding-bottom: clamp(52px, 6vw, 110px);
+  }
+  .lp-head,
+  .lp-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .lp-head {
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .lp-head h2 {
+    font: 400 clamp(48px, 5.2vw, 94px)/1 var(--serif);
+    letter-spacing: -0.04em;
+  }
+  .lp-head em,
+  .lp-head a {
+    color: var(--ink);
+  }
+  .lp-head a {
+    font-weight: 500;
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .prototype > p {
+    color: var(--muted);
+    max-width: 74ch;
+    line-height: 1.55;
+  }
+  .lp-window {
+    margin-top: 22px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #f6ecd8;
+    box-shadow: 0 0 0 1px #72522a33;
+  }
+  .lp-bar {
+    padding: 6px clamp(10px, 2vw, 32px);
+    color: #49371e;
+  }
+  .lp-bar span {
+    font: 14px var(--mono);
+    margin-right: auto;
+  }
+  .lp-bar button {
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 42px;
+  }
+  .lp-bar button:hover {
+    text-decoration: underline;
+  }
+  .lp-window iframe {
+    display: block;
+    border: 0;
+    aspect-ratio: 16/9;
+    width: 100%;
+    height: auto;
+  }
+  .lp-window:fullscreen {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border-radius: 0;
+  }
+  .lp-window:fullscreen iframe {
+    flex: 1;
+    min-height: 0;
+  }
+  #merchant-demo .lp-window {
+    background: #f2ede7;
+  }
+  #merchant-demo .lp-window:not(:fullscreen) iframe {
+    aspect-ratio: auto;
+    height: clamp(580px, 76svh, 860px);
+  }
+  .prototype .lp-note {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  @media (max-width: 750px) {
+    .lp-window:not(:fullscreen) iframe {
+      aspect-ratio: auto;
+      height: clamp(470px, 72svh, 680px);
+    }
+    .lp-bar {
+      gap: 12px;
+    }
+    .lp-bar span,
+    .lp-bar button {
+      font-size: 12px;
+    }
+  }
+</style><nav class="reader" aria-label="In this project"><div class="pad reader-inner"><a class="project-name" href="#top">Food Merchant</a><button type="button" class="open-chapters" aria-expanded="false" aria-controls="chapters"><svg aria-hidden="true" width="16" height="14" viewBox="0 0 16 14"><path d="M0 2H16M0 7H13M0 12H16" stroke="currentColor" stroke-width="1.3"></path></svg>Chapters <span class="eyebrow" data-current>01 / 08</span></button><div class="reader-position"><span data-section>Fieldwork</span><a data-prev aria-label="Previous chapter" href="#top"><svg class="arrow to-up" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a data-next aria-label="Next chapter" href="#read-workflow"><svg class="arrow to-down" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a></div><div id="chapters" hidden><a href="#read-kitchen" data-topic="Fieldwork" aria-current="location"><span class="eyebrow">01</span><span>What the owner needs to know before buying ingredients</span><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a href="#read-workflow" data-topic="Service design"><span class="eyebrow">02</span><span>A weekly report on the phone, a closer look on desktop</span><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a href="#read-evidence" data-topic="AI workflow"><span class="eyebrow">03</span><span>More orders, a lower gross margin</span><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a href="#read-lunch-set" data-topic="Report review"><span class="eyebrow">04</span><span>Should the lunch set go on the menu?</span><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a href="#read-lunch" data-topic="Customer research"><span class="eyebrow">05</span><span>What a repeat order can’t tell the owner</span><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a href="#read-priorities" data-topic="Product scope"><span class="eyebrow">06</span><span>Which numbers can the owner trust?</span><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a href="#read-location" data-topic="Search experiment"><span class="eyebrow">07</span><span>Does this restaurant deliver here?</span><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><a href="#read-review-cost" data-topic="Next experiment"><span class="eyebrow">08</span><span>Does the owner need all seven specialists?</span><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a></div></div></nav><div class="story"><section id="read-kitchen" tabindex="-1" class="chapter field"><span class="legacy-id" aria-hidden="true" id="part-1"></span><div class="chapter-row pad"><div class="chapter-title"><div class="eyebrow">01 / Fieldwork</div><h2>What the owner needs to know before buying ingredients</h2></div><div class="prose"><p>Abi’s family started by cooking for a small group of students in Hangzhou. Delivery brought in customers from farther away. By the time I visited, the family had its own kitchen. Abi split his time between cooking, coordinating the work and adjusting the menu.</p>
+<p>I went there to ask how a small restaurant could grow. Looking at the menu on the table, I kept coming back to the cost of each order. Once the kitchen has paid for ingredients and the platform has taken its cut, which dishes are worth preparing more of tomorrow?</p>
+</div><div class="figures"><figure><button class="zoom" aria-label="Enlarge image: Talking to Abi about how the family divides the work." aria-haspopup="dialog"><img data-fit="1.25 1.46" src="../media/food-merchant/notes.webp-1500.webp" srcset="../media/food-merchant/notes.webp-520.webp 520w, ../media/food-merchant/notes.webp-1040.webp 1040w, ../media/food-merchant/notes.webp-1500.webp 1500w" width="1500" height="1125" loading="lazy" alt="Talking to Abi about how the family divides the work." sizes="(max-width:680px) 80vw,32vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption>Talking to Abi about how the family divides the work.</figcaption></figure><figure><button class="zoom" aria-label="Enlarge image: The kitchen where the family prepares delivery orders." aria-haspopup="dialog"><img data-fit="1.25 1.46" src="../media/food-merchant/kitchen.webp-1500.webp" srcset="../media/food-merchant/kitchen.webp-520.webp 520w, ../media/food-merchant/kitchen.webp-1040.webp 1040w, ../media/food-merchant/kitchen.webp-1500.webp 1500w" width="1500" height="1125" loading="lazy" alt="The kitchen where the family prepares delivery orders." sizes="(max-width:680px) 80vw,32vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption>The kitchen where the family prepares delivery orders.</figcaption></figure><figure><button class="zoom" aria-label="Enlarge image: Pans laid out beside the stove." aria-haspopup="dialog"><img data-fit="1.25 1.46" src="../media/food-merchant/order.webp-1500.webp" srcset="../media/food-merchant/order.webp-520.webp 520w, ../media/food-merchant/order.webp-1040.webp 1040w, ../media/food-merchant/order.webp-1500.webp 1500w" width="1500" height="1125" loading="lazy" alt="Pans laid out beside the stove." sizes="(max-width:680px) 80vw,32vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption>Pans laid out beside the stove.</figcaption></figure></div></div></section><section id="read-workflow" tabindex="-1" class="chapter"><span class="legacy-id" aria-hidden="true" id="part-2"></span><div class="chapter-row pad"><div class="chapter-title"><div class="eyebrow">02 / Service design</div><h2>A weekly report on the phone, a closer look on desktop</h2></div><div class="prose"><p>I designed the merchant side around two decisions. Does a change in the numbers deserve attention? If it does, what can the kitchen realistically change?</p>
+<p>The phone shows a short weekly report. On the desktop, Abi can compare two weeks of orders, open a suggestion and inspect the figures behind it. He decides whether to edit the menu. The software has no way of knowing how much prep space is left beside the stove.</p>
+</div></div><div class="modules pad"><div class="sequence" data-slides role="group" aria-labelledby="story-1-0"><div class="step-content"><div class="step-header"><span class="eyebrow" data-count>01 / 04</span><div class="step-turn"><button type="button" data-turn="-1" aria-label="Previous step"><svg class="arrow to-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></button><button type="button" data-turn="1" aria-label="Next step"><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></button></div></div><h3 id="story-1-0">From a sketch to a weekly review</h3><div class="step-tabs"><button data-index="0" aria-pressed="true">Sketch</button><button data-index="1" aria-pressed="false">Wireframe</button><button data-index="2" aria-pressed="false">Phone</button><button data-index="3" aria-pressed="false">Desktop</button></div><div aria-live="polite" class="step-desc"><p data-read>I sketched the operating figures and the recommendation together so the owner could move between them.</p><p data-read hidden>In the first wireframes, both the customer question and the weekly report needed only a few fields. I kept the detailed breakdown on desktop.</p><p data-read hidden>A short weekly summary gives the owner a reason to reopen the dashboard.</p><p data-read hidden>The desktop view leaves room to investigate a change in traffic alongside a proposed lunch set.</p></div></div><div class="step-media" data-swipe><figure data-scene><button class="zoom" type="button" aria-label="Enlarge Sketch" aria-haspopup="dialog"><img src="../media/food-merchant/sketch.webp-1500.webp" srcset="../media/food-merchant/sketch.webp-520.webp 520w, ../media/food-merchant/sketch.webp-1040.webp 1040w, ../media/food-merchant/sketch.webp-1500.webp 1500w" width="1500" height="543" alt="Sketch · I sketched the operating figures and the recommendation together so the owner could move between them." loading="lazy" sizes="(max-width:880px) 95vw, 52vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption hidden>Sketch. I sketched the operating figures and the recommendation together so the owner could move between them.</figcaption></figure><figure hidden data-scene><button class="zoom" type="button" aria-label="Enlarge Wireframe" aria-haspopup="dialog"><img src="../media/food-merchant/frames.webp-1550.webp" srcset="../media/food-merchant/frames.webp-520.webp 520w, ../media/food-merchant/frames.webp-1040.webp 1040w, ../media/food-merchant/frames.webp-1550.webp 1550w" width="1550" height="1339" alt="Wireframe · In the first wireframes, both the customer question and the weekly report needed only a few fields. I kept the detailed breakdown on desktop." loading="lazy" sizes="(max-width:880px) 95vw, 52vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption hidden>Wireframe. In the first wireframes, both the customer question and the weekly report needed only a few fields. I kept the detailed breakdown on desktop.</figcaption></figure><figure hidden data-scene><button class="zoom" type="button" aria-label="Enlarge Phone" aria-haspopup="dialog"><img data-tall="yes" data-transparent="true" data-screen-image="true" src="../media/food-merchant/weekly.webp-795.webp" srcset="../media/food-merchant/weekly.webp-144.webp 144w, ../media/food-merchant/weekly.webp-360.webp 360w, ../media/food-merchant/weekly.webp-640.webp 640w, ../media/food-merchant/weekly.webp-795.webp 795w" width="795" height="1440" alt="Phone · A short weekly summary gives the owner a reason to reopen the dashboard." loading="lazy" sizes="(max-width:880px) 95vw, 52vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption hidden>Phone. A short weekly summary gives the owner a reason to reopen the dashboard.</figcaption></figure><figure hidden data-scene><button class="zoom" type="button" aria-label="Enlarge Desktop" aria-haspopup="dialog"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/dashboard.webp-1900.webp" srcset="../media/food-merchant/dashboard.webp-144.webp 144w, ../media/food-merchant/dashboard.webp-360.webp 360w, ../media/food-merchant/dashboard.webp-640.webp 640w, ../media/food-merchant/dashboard.webp-1040.webp 1040w, ../media/food-merchant/dashboard.webp-1900.webp 1900w" width="1900" height="1144" alt="Desktop · The desktop view leaves room to investigate a change in traffic alongside a proposed lunch set." loading="lazy" sizes="(max-width:880px) 95vw, 52vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption hidden>Desktop. The desktop view leaves room to investigate a change in traffic alongside a proposed lunch set.</figcaption></figure></div></div></div></section><section id="read-evidence" tabindex="-1" class="chapter single"><span class="legacy-id" aria-hidden="true" id="part-3"></span><div class="chapter-row pad"><div class="chapter-title"><div class="eyebrow">03 / AI workflow</div><h2>More orders, a lower gross margin</h2></div><div class="prose"><p>In a sample dataset, average daily orders rose by a third from one week to the next, while gross margin fell by nearly 13 percentage points. Two explanations would lead the owner to different decisions. A deeper discount might call for changing a promotion. A shift towards low-margin dishes would be a reason to look at the menu.</p>
+<p>In the full workflow, the owner uploads the restaurant’s records. Python checks the data and calculates the figures. Each result has an ID, a date range and a record of the calculation. Seven AI specialists can refer back to the same figures when they disagree about what caused a change.</p>
+<p>One of the seven specialists checks each claim against the original calculations. A specialist can revise a recommendation once. If the evidence still falls short, the recommendation stays out of the 90-day plan. The owner can read the discussion and check the original calculation. The web demo uses simulated orders and a scripted discussion so you can follow the owner’s review.</p>
+</div><div class="figures"><figure><button class="zoom" aria-label="Enlarge image: The analyst’s first finding and its references in a sample review." aria-haspopup="dialog"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/review.webp-1500.webp" srcset="../media/food-merchant/review.webp-144.webp 144w, ../media/food-merchant/review.webp-360.webp 360w, ../media/food-merchant/review.webp-640.webp 640w, ../media/food-merchant/review.webp-1040.webp 1040w, ../media/food-merchant/review.webp-1500.webp 1500w" width="1500" height="904" loading="lazy" alt="The analyst’s first finding and its references in a sample review." sizes="(max-width:880px) 100vw, 56vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption>The analyst’s first finding and its references in a sample review.</figcaption></figure></div></div><div class="modules pad"><div class="sources"><figure><button class="zoom" type="button" aria-haspopup="dialog" aria-label="View original: How a recommendation gets checked"><img src="../media/food-merchant/review-map.webp-1900.webp" srcset="../media/food-merchant/review-map.webp-520.webp 520w, ../media/food-merchant/review-map.webp-1040.webp 1040w, ../media/food-merchant/review-map.webp-1900.webp 1900w" width="1900" height="931" loading="lazy" sizes="126px" alt="How a recommendation gets checked"><small class="eyebrow">Original workflow</small><strong>How a recommendation gets checked</strong><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption hidden>The analyst’s diagram on the right traces a figure back to the calculation. The five stages on the left show when someone can challenge a claim.</figcaption></figure></div></div><div class="demo evidence" id="demo-evidence"><div class="demo-inner pad"><div class="demo-top"><div><div class="eyebrow">Prototype data / Walkthrough</div><h3>Follow one recommendation</h3></div><p>Try each step to see which claims hold up.</p></div><div class="evidence-grid"><div class="metrics"><span>Average daily orders</span><strong>+33.33%</strong><span>Gross margin</span><strong>−12.90 pts</strong><small>Seven days vs. the previous seven</small></div><div class="review"><div class="round-controls" role="group" aria-label="Review steps"><button data-option="0" aria-label="01 Calculate" aria-pressed="true">01 <span>Calculate</span></button><button data-option="1" aria-label="02 Diagnose" aria-pressed="false">02 <span>Diagnose</span></button><button data-option="2" aria-label="03 Cross-check" aria-pressed="false">03 <span>Cross-check</span></button><button data-option="3" aria-label="04 Audit" aria-pressed="false">04 <span>Audit</span></button><button data-option="4" aria-label="05 Plan" aria-pressed="false">05 <span>Plan</span></button></div><div aria-live="polite"><div data-panel="0"><span class="eyebrow">Calculate</span><h4>Daily orders rose. Margin fell.</h4><p>I compared two consecutive seven-day periods. Each figure links back to its calculation, so a reviewer can check that the dates match.</p></div><div data-panel="1" hidden><span class="eyebrow">Diagnose</span><h4>Could a discount explain it?</h4><p>The analyst flags the gap. Menu and finance specialists look for different explanations, including a change in the dishes people ordered.</p></div><div data-panel="2" hidden><span class="eyebrow">Cross-check</span><h4>What else would fit?</h4><p>Both explanations fit the totals. A reviewer asks for discount flags and a breakdown of gross margin by dish before attributing the drop.</p></div><div data-panel="3" hidden><span class="eyebrow">Audit</span><h4>Which claims have evidence?</h4><p>The two weekly figures have evidence. The cause is still open. A claim without a supporting reference goes back for revision.</p></div><div data-panel="4" hidden><span class="eyebrow">Plan</span><h4>Check item costs before changing the menu.</h4><p>I’d ask for the breakdown first. The proposed lunch set stays a possible test until the owner can see which dishes lost margin.</p></div></div></div></div></div></div></section><section id="read-lunch-set" tabindex="-1" class="chapter single"><span class="legacy-id" aria-hidden="true" id="part-4"></span><div class="chapter-row pad"><div class="chapter-title"><div class="eyebrow">04 / Report review</div><h2>Should the lunch set go on the menu?</h2></div><div class="prose"><p>The first action in the prototype report was to test a weekday lunch set. It sounded ready to try. When I read the steps beneath it, the first one asked for discount data and margins by dish. The owner would have to do more research before knowing whether a bundle made sense.</p>
+<p>I’d move that request to the heading. Someone who skims the first line after a long shift should come away knowing which records to pull. I’d keep the lunch set as an idea to revisit once the numbers are in.</p>
+</div><div class="figures"><figure><button class="zoom" aria-label="Enlarge image: The original report puts a lunch experiment at the top of a 90-day plan." aria-haspopup="dialog"><img data-transparent="true" data-screen-image="true" src="../media/food-merchant/report.webp-1850.webp" srcset="../media/food-merchant/report.webp-144.webp 144w, ../media/food-merchant/report.webp-360.webp 360w, ../media/food-merchant/report.webp-640.webp 640w, ../media/food-merchant/report.webp-1040.webp 1040w, ../media/food-merchant/report.webp-1850.webp 1850w" width="1850" height="975" loading="lazy" alt="The original report puts a lunch experiment at the top of a 90-day plan." sizes="(max-width:880px) 100vw, 56vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption>The original report puts a lunch experiment at the top of a 90-day plan.</figcaption></figure></div></div><div class="modules pad"><div class="decision" data-count="3"><table aria-label="Original priority and Proposed edit and Why it matters"><thead><tr><th scope="col">Original priority</th><th scope="col">Proposed edit</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Test a weekday lunch set</th><td data-label="Proposed edit">Check discounts and margin by dish</td><td data-label="Why it matters">The owner can start this check with existing records.</td></tr><tr><th scope="row">First step under the heading</th><td data-label="Proposed edit">Revisit the lunch set if the mix of dishes explains the change</td><td data-label="Why it matters">The idea stays visible without committing the kitchen to a promotion.</td></tr></tbody></table></div></div></section><section id="read-lunch" tabindex="-1" class="chapter"><div class="chapter-row pad"><div class="chapter-title"><div class="eyebrow">05 / Customer research</div><h2>What a repeat order can’t tell the owner</h2></div><div class="prose"><p>I also wanted to know what the sales figures might leave out. I drew two profiles around the same lunch. Abi needs repeat orders to cover ingredients and platform fees. Lina, the office worker in my scenario, has a short break and a fixed budget. After scrolling past several similar menus, she picks a familiar dish.</p>
+<p>Lina’s repeat order might look like a vote for her favourite dish. In this case she’s tired of scrolling. That difference made me cautious about promising that a sales history could tell a restaurant why people came back. I sketched a short question about today’s meal before showing the restaurant list.</p>
+</div><div class="figures"><figure><button class="zoom" aria-label="Enlarge image: The diner’s route from an open question to a shortlist." aria-haspopup="dialog"><img src="../media/food-merchant/customer.webp-2000.webp" srcset="../media/food-merchant/customer.webp-520.webp 520w, ../media/food-merchant/customer.webp-1040.webp 1040w, ../media/food-merchant/customer.webp-2000.webp 2000w" width="2000" height="543" loading="lazy" alt="The diner’s route from an open question to a shortlist." sizes="(max-width:760px) 100vw,46vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption>The diner’s route from an open question to a shortlist.</figcaption></figure><figure><button class="zoom" aria-label="Enlarge image: The owner’s route from the day’s numbers to a possible menu change." aria-haspopup="dialog"><img src="../media/food-merchant/owner.webp-2000.webp" srcset="../media/food-merchant/owner.webp-520.webp 520w, ../media/food-merchant/owner.webp-1040.webp 1040w, ../media/food-merchant/owner.webp-2000.webp 2000w" width="2000" height="550" loading="lazy" alt="The owner’s route from the day’s numbers to a possible menu change." sizes="(max-width:760px) 100vw,46vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption>The owner’s route from the day’s numbers to a possible menu change.</figcaption></figure></div></div></section><section id="read-priorities" tabindex="-1" class="chapter"><div class="chapter-row pad"><div class="chapter-title"><div class="eyebrow">06 / Product scope</div><h2>Which numbers can the owner trust?</h2></div><div class="prose"><p>I compared Meituan and Dianping to see where people could already get help. Meituan made it easy to complete an order. Dianping gave me more material to judge a place before choosing it. A smaller service would have trouble competing on the sheer number of restaurants in either one.</p>
+<p>I used a Kano map to sort my assumptions about both sides. For Abi, reliable figures on revenue and cost came before menu advice. For Lina, a good match had to be affordable and available where she wanted to eat. I tried the location check in a separate search experiment.</p>
+</div><div class="figures"><figure><button class="zoom" aria-label="Enlarge image: I used the Kano model to sort basic needs from ideas worth testing later." aria-haspopup="dialog"><img data-fit="1.1 1.25" src="../media/food-merchant/kano.webp-1520.webp" srcset="../media/food-merchant/kano.webp-520.webp 520w, ../media/food-merchant/kano.webp-1040.webp 1040w, ../media/food-merchant/kano.webp-1520.webp 1520w" width="1520" height="1216" loading="lazy" alt="I used the Kano model to sort basic needs from ideas worth testing later." sizes="(max-width:760px) 100vw,46vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption>I used the Kano model to sort basic needs from ideas worth testing later.</figcaption></figure><figure><button class="zoom" aria-label="Enlarge image: My comparison of Meituan and Dianping, from search to checkout." aria-haspopup="dialog"><img src="../media/food-merchant/rivals.webp-1519.webp" srcset="../media/food-merchant/rivals.webp-520.webp 520w, ../media/food-merchant/rivals.webp-1040.webp 1040w, ../media/food-merchant/rivals.webp-1519.webp 1519w" width="1519" height="1189" loading="lazy" alt="My comparison of Meituan and Dianping, from search to checkout." sizes="(max-width:760px) 100vw,46vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption>My comparison of Meituan and Dianping, from search to checkout.</figcaption></figure></div></div></section><section id="read-location" tabindex="-1" class="chapter single"><div class="chapter-row pad"><div class="chapter-title"><div class="eyebrow">07 / Search experiment</div><h2>Does this restaurant deliver here?</h2></div><div class="prose"><p>I tried a request that sounded straightforward. Find me something to eat after a workout. The saved profile favoured lean, high-protein food near the China Academy of Art’s Liangzhu campus. In this example the person had just left Tianshui Swimming Pool, across town.</p>
+<p>Once the search used the pool as its starting point, it found restaurants nearby and a separate set of healthy food brands elsewhere in Hangzhou. Some of those brands had no confirmed branch within reach of the pool. The search kept going. By then it was working out possible routes to lunch and even suggesting drinks. The part I cared about was still missing. Could any of these places get lunch to the pool?</p>
+<p>I’d ask where the meal needs to arrive before searching. If I couldn’t confirm a branch, I’d tell the diner which part of the request was still open.</p>
+</div><div class="figures"><figure><button class="zoom" aria-label="Enlarge image: My search notes, including two possible routes to lunch." aria-haspopup="dialog"><img data-tall="yes" src="../media/food-merchant/search.webp-1099.webp" srcset="../media/food-merchant/search.webp-520.webp 520w, ../media/food-merchant/search.webp-1040.webp 1040w, ../media/food-merchant/search.webp-1099.webp 1099w" width="1099" height="1727" loading="lazy" alt="My search notes, including two possible routes to lunch." sizes="(max-width:880px) 100vw, 56vw"><span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></span></button><figcaption>My search notes, including two possible routes to lunch.</figcaption></figure></div></div><div class="modules pad"><div class="decision" data-count="3"><table aria-label="Signal and What it tells me and What I’d ask next"><thead><tr><th scope="col">Signal</th><th scope="col">What it tells me</th><th scope="col">What I’d ask next</th></tr></thead><tbody><tr><th scope="row">Saved preference</th><td data-label="What it tells me">The diner often looks for lean, high-protein meals.</td><td data-label="What I’d ask next">Does that fit today’s lunch?</td></tr><tr><th scope="row">Current location</th><td data-label="What it tells me">The person is at the pool.</td><td data-label="What I’d ask next">Will they eat here or pick something up on the way home?</td></tr><tr><th scope="row">Search result</th><td data-label="What it tells me">A brand has a shop in Hangzhou.</td><td data-label="What I’d ask next">Which branch can actually serve this location?</td></tr></tbody></table></div></div><section id="wukong-skill" class="pad" tabindex="-1" aria-labelledby="wk-title"><div class="wk-intro"><div><div class="eyebrow">Wukong Skill / Nearby food matching</div><h3 id="wk-title">Why did a dish miss the cut?</h3><p>I built a Skill in Wukong to ask diners what they want and what they’d rule out. Pick a meal, then switch to the owner’s view to see what a sales report would miss.</p></div><a class="wk-download" href="../merchant/wukong-food-skill-en.zip" data-en="../merchant/wukong-food-skill-en.zip" data-zh="../merchant/wukong-food-skill.zip" download="wukong-food-skill-en.zip"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"></path></svg>Download English Skill · ZIP</a></div><div class="wk-demo" hidden><div class="wk-input"><div class="wk-line"><div class="wk-options wk-scenes" role="group" aria-label="Choose a pickup scenario"><button type="button" data-scene="swim">Poolside</button><button type="button" data-scene="office">At work</button><button type="button" data-scene="class">On campus</button></div><button type="button" data-reset aria-label="Reset choices" title="Reset choices"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.4 8.6a7 7 0 1 1 1.3 6"></path></svg></button></div><p class="wk-question" data-request></p><div role="group" aria-labelledby="wk-want"><div class="wk-label" id="wk-want">What matters most today?</div><div class="wk-options"><button type="button" data-want="protein">High protein</button><button type="button" data-want="light">Light</button><button type="button" data-want="filling">Filling</button></div></div><div role="group" aria-labelledby="wk-budget"><div class="wk-label" id="wk-budget">How much would you spend?</div><div class="wk-options"><button type="button" data-budget="15">¥15</button><button type="button" data-budget="30">¥30</button><button type="button" data-budget="60">¥60</button><button type="button" data-budget="Infinity">No limit</button></div></div><div role="group" aria-labelledby="wk-filter"><div class="wk-label" id="wk-filter">Any deal breakers? Pick as many as you like.</div><div class="wk-options"><button type="button" data-avoid="spicy">No spice</button><button type="button" data-avoid="greasy">Less oil</button><button type="button" data-avoid="far">Within 500 m</button><button type="button" data-avoid="wait">10 min max</button></div></div></div><div class="wk-output"><div class="wk-views" role="group" aria-label="Choose a perspective"><button type="button" data-view="diner" aria-controls="wk-result">Diner</button><button type="button" data-view="owner" aria-controls="wk-result">Owner</button></div><div class="wk-ticket" id="wk-result"><div class="wk-line wk-kicker"><svg aria-hidden="true" viewBox="0 0 54 42" width="50" height="39" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 19h43a22 22 0 0 1-43 0Zm13 20h17M33 19 51 4M26 19 48 1M10 14c6-4-5-6 0-11m8 11c6-4-5-6 0-11"></path></svg><div class="eyebrow" data-caption></div></div><div class="wk-body" aria-live="polite" aria-atomic="true"><div class="wk-shop" data-shop></div><div class="wk-line wk-meal"><strong data-meal tabindex="-1"></strong><strong data-price></strong></div><div class="wk-facts" data-facts><span><b data-distance></b> <span>metres away</span></span><span><b data-time></b> <span>min to pickup</span></span></div><p class="wk-reason" data-reason></p><p class="wk-advice" data-advice></p><div class="wk-extra" data-extra><button type="button" data-add><span data-side></span><span data-cost></span></button><span data-over>Over budget</span><strong data-total><span>Total</span> <span data-sum></span></strong></div></div><div class="wk-line wk-foot"><span class="wk-count"><span data-count-label></span> <b data-count></b></span><button type="button" data-next-meal></button><button type="button" data-clear>Clear limits</button></div></div></div></div><div class="wk-notes"><p>Sample menus only. No location access, live AI calls or orders.</p><details><summary>How the Skill ranks meals</summary><div class="wk-explainer"><div><div data-breakdown hidden><div class="wk-line"><strong data-score-name></strong><b><span data-score></span> / 100</b></div><dl><div><dt>Preference</dt><dd data-points-0></dd></div><div><dt>Exclusions</dt><dd data-points-1></dd></div><div><dt>Distance</dt><dd data-points-2></dd></div><div><dt>Pickup time</dt><dd data-points-3></dd></div></dl></div><p data-no-score hidden></p><p>The ZIP contains the English Skill, the translated draft, follow-up prompts and six sample conversations. Unzip it and open SKILL.md to try a sample request.</p></div><div><p>Only shops on the selected route qualify. The Skill rules out any dish that breaks a limit, then scores the rest. A preference match earns 50 points. Passing all exclusions earns 30. Distance and pickup time are worth up to 10 each.</p><p>This demo subtracts one point per 100 metres and one per two minutes, down to zero in each category. The owner sees one example at a time. A single search can suggest a menu test, but it can’t establish lost sales.</p></div></div></details></div></section><script src="../merchant/wukong.js" defer></script><style>
+  #wukong-skill {
+    --wk-ink: #452814;
+    --wk-tone: #863510;
+    --wk-line: #d1b59f;
+    --wk-paper: #fffdf7;
+    margin-block: clamp(44px, 5.2vw, 90px) 18px;
+    scroll-margin-top: calc(var(--rail) + 22px);
+    letter-spacing: -0.01em;
+  }
+  #wukong-skill:focus {
+    outline: none;
+  }
+  .wk-intro,
+  .wk-line,
+  .wk-extra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .wk-intro .eyebrow,
+  .wk-download:hover,
+  .wk-foot button {
+    color: var(--wk-tone);
+  }
+  #wk-title {
+    margin-block: 10px 12px;
+    font: 600 clamp(28px, 2.8vw, 46px)/1.2 var(--ui);
+    letter-spacing: -0.035em;
+  }
+  .wk-intro p {
+    max-width: 72ch;
+    font-size: clamp(16px, 1.28vw, 20px);
+    line-height: 1.6;
+  }
+  .wk-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    white-space: nowrap;
+    padding: 13px 21px;
+    min-height: 48px;
+    border-radius: 99px;
+    border: 1px solid var(--wk-tone);
+    color: white;
+    background: var(--wk-tone);
+    font-weight: 550;
+    font-size: 15px;
+    transition:
+      color 0.16s,
+      background 0.16s;
+  }
+  .wk-download:hover {
+    background: var(--paper);
+  }
+  .wk-demo {
+    margin-top: clamp(22px, 2vw, 34px);
+    border-radius: 20px;
+    background: #f8ebde;
+    color: var(--wk-ink);
+    display: grid;
+    grid-template-columns: 1.13fr 1fr;
+    font-size: clamp(14px, 1.1vw, 17px);
+    overflow: hidden;
+  }
+  .wk-input,
+  .wk-output {
+    min-width: 0;
+    padding: clamp(24px, 3vw, 52px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(17px, 1.7vw, 26px);
+  }
+  .wk-line .wk-scenes {
+    gap: 5px 17px;
+  }
+  .wk-scenes button {
+    padding-block: 7px;
+    color: #795847;
+    border-bottom: 2px solid transparent;
+    font-weight: 550;
+  }
+  .wk-scenes button[aria-pressed='true'] {
+    border-color: currentColor;
+    color: var(--wk-tone);
+  }
+  .wk-demo [data-reset] {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    place-items: center;
+    color: var(--wk-tone);
+    border-radius: 50%;
+    border: 1px solid var(--wk-line);
+  }
+  .wk-question {
+    color: inherit;
+    font-size: clamp(21px, 1.9vw, 30px);
+    letter-spacing: -0.026em;
+    line-height: 1.3;
+    font-weight: 550;
+    text-wrap: balance;
+  }
+  .wk-label {
+    margin-bottom: 9px;
+    font-weight: 550;
+  }
+  .wk-options {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .wk-options:not(.wk-scenes) button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--wk-line);
+    border-radius: 99px;
+    min-height: 40px;
+    padding: 7px clamp(12px, 1.1vw, 20px);
+    background: #fffcf680;
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+  .wk-options:not(.wk-scenes) button[aria-pressed='true'],
+  .wk-views button[aria-pressed='true'] {
+    color: white;
+    border-color: var(--wk-tone);
+    background: var(--wk-tone);
+  }
+  .wk-demo [data-avoid]::before,
+  .wk-demo [data-add]::before {
+    content: '';
+    width: 1em;
+    height: 1em;
+    flex: none;
+    background:
+      linear-gradient(currentColor 0 0) center / 75% 1.5px no-repeat,
+      linear-gradient(currentColor 0 0) center / 1.5px 75% no-repeat;
+  }
+  .wk-demo [data-avoid][aria-pressed='true']::before,
+  .wk-demo [data-add][aria-pressed='true']::before {
+    background: currentColor;
+    clip-path: polygon(5% 50%, 15% 40%, 39% 64%, 85% 18%, 95% 28%, 39% 84%);
+  }
+  .wk-output {
+    background-color: #f3d8bd;
+    background-image: radial-gradient(#b274472e 0.9px, transparent 1px);
+    background-size: 12px 12px;
+    align-items: center;
+  }
+  .wk-views {
+    display: flex;
+    padding: 4px;
+    border-radius: 99px;
+    background: var(--wk-paper);
+    box-shadow: 0 2px 4px #69320e10;
+  }
+  .wk-views button {
+    font-weight: 550;
+    min-width: 7em;
+    padding: 8px 18px;
+    min-height: 40px;
+    border-radius: 99px;
+  }
+  .wk-ticket {
+    position: relative;
+    width: min(100%, 450px);
+    padding: 23px clamp(21px, 2.45vw, 42px) 17px;
+    background: var(--wk-paper);
+    filter: drop-shadow(0 9px 11px #7e46181a);
+    color: #382417;
+    font-variant-numeric: tabular-nums;
+  }
+  .wk-ticket::before,
+  .wk-ticket::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(100% - 1px);
+    height: 7px;
+    background: conic-gradient(from -45deg at 50% 100%, var(--wk-paper) 90deg, transparent 0) left / 14px 100%
+      repeat-x;
+    rotate: 180deg;
+  }
+  .wk-ticket::after {
+    top: calc(100% - 1px);
+    rotate: none;
+  }
+  .wk-kicker {
+    color: var(--wk-tone);
+    border-bottom: 1px dashed var(--wk-line);
+    padding-bottom: 16px;
+  }
+  .wk-kicker .eyebrow {
+    font-size: 13px;
+  }
+  .wk-body {
+    min-height: 205px;
+    padding-block: 18px;
+  }
+  .wk-meal {
+    font-size: clamp(21px, 1.8vw, 27px);
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    align-items: baseline;
+    gap: 10px;
+    margin: 5px 0 9px;
+  }
+  .wk-meal strong {
+    font-weight: 630;
+  }
+  .wk-ticket [data-price] {
+    white-space: nowrap;
+  }
+  .wk-facts,
+  .wk-shop,
+  .wk-count,
+  .wk-extra [data-over] {
+    color: #75533e;
+  }
+  .wk-facts {
+    display: flex;
+    gap: 6px 18px;
+    flex-wrap: wrap;
+  }
+  .wk-reason,
+  .wk-advice {
+    color: inherit;
+    line-height: 1.56;
+    margin-top: 12px;
+  }
+  .wk-reason span {
+    display: block;
+    font-weight: 550;
+  }
+  .wk-advice {
+    margin-top: 6px;
+  }
+  .wk-extra {
+    margin-top: 14px;
+    gap: 7px;
+    flex-wrap: wrap;
+    font-size: 0.95em;
+  }
+  .wk-extra [data-add] {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 4px 11px;
+    border-radius: 8px;
+    border: 1px dashed var(--wk-line);
+    color: var(--wk-tone);
+  }
+  .wk-extra [data-add][aria-pressed='true'] {
+    border-style: solid;
+    background: #fae5cf;
+  }
+  .wk-extra [data-add]:disabled {
+    color: #795d49;
+    cursor: default;
+  }
+  .wk-foot {
+    border-top: 1px dashed var(--wk-line);
+    padding-top: 8px;
+    min-height: 50px;
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+  .wk-foot button {
+    min-height: 42px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .wk-notes {
+    align-items: flex-start;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .wk-notes > p {
+    float: left;
+    margin-right: 14px;
+  }
+  .wk-explainer {
+    clear: both;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 4vw;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    margin-top: 6px;
+  }
+  .wk-notes [data-breakdown],
+  .wk-notes [data-no-score] {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    background: #f8ebde;
+    border-radius: 12px;
+    color: var(--wk-ink);
+  }
+  .wk-notes [data-breakdown] b {
+    white-space: nowrap;
+  }
+  .wk-notes dl {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    border-top: 1px solid var(--wk-line);
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .wk-notes dd {
+    font-weight: 600;
+  }
+  .wk-notes summary {
+    width: fit-content;
+    margin-left: auto;
+    min-height: 36px;
+    cursor: pointer;
+    color: var(--wk-tone);
+    font-weight: 550;
+  }
+  .wk-notes p + p {
+    margin-top: 10px;
+  }
+  #wukong-skill :focus-visible {
+    outline-color: var(--blue);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .wk-demo button:not(:disabled):not([aria-pressed='true']):hover {
+      color: #552103;
+      background: #f1d0ad;
+    }
+    .wk-demo .wk-scenes button:hover,
+    .wk-demo .wk-foot button:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  @media (max-width: 880px) {
+    .wk-demo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .wk-intro {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .wk-input,
+    .wk-output {
+      padding: clamp(17px, 5vw, 32px);
+    }
+    .wk-output {
+      padding-block: 26px 32px;
+      gap: 22px;
+    }
+    .wk-body {
+      min-height: 0;
+    }
+    .wk-notes > p {
+      float: none;
+      margin-bottom: 8px;
+    }
+    .wk-notes summary {
+      margin-left: 0;
+      min-height: 38px;
+    }
+    .wk-explainer {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+  @media (max-width: 480px) {
+    .wk-demo {
+      border-radius: 14px;
+      margin-inline: -8px;
+    }
+    .wk-line .wk-scenes {
+      gap: 4px 10px;
+      font-size: 13px;
+    }
+    .wk-input .wk-line {
+      gap: 6px;
+    }
+    .wk-options:not(.wk-scenes) button {
+      padding-inline: 11px;
+    }
+    #wk-filter + .wk-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    #wk-filter + .wk-options button {
+      padding-inline: 4px;
+    }
+    .wk-ticket {
+      padding-inline: 17px;
+    }
+    .wk-views button {
+      min-width: 6em;
+    }
+    .wk-facts {
+      gap: 5px 10px;
+    }
+    .wk-count {
+      font-size: 13px;
+    }
+    .wk-notes dl {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 360px) {
+    .wk-options:not(.wk-scenes) button {
+      padding-inline: 9px;
+      font-size: 13px;
+    }
+    .wk-line .wk-scenes {
+      gap: 3px 8px;
+    }
+    .wk-input,
+    .wk-output {
+      padding-inline: 14px;
+    }
+  }
+</style></section><section id="read-review-cost" tabindex="-1" class="chapter reflection"><span class="legacy-id" aria-hidden="true" id="part-5"></span><div class="chapter-row pad"><div class="chapter-title"><div class="eyebrow">08 / Next experiment</div><h2>Does the owner need all seven specialists?</h2></div><div class="prose"><p>The prototype report led with a lunch promotion. Its first instruction was to check discounts and margins by dish. If the cause of the drop in margin was still unclear, what should the owner do tomorrow? I wanted to see whether bringing in all seven specialists would make that decision any easier.</p>
+<p>I’d use the same orders to produce two reports, one from the analyst alone and one from the full team. After each report, I’d ask the owner, “What will you check tomorrow?” I’d ask which figures led to that choice and what the kitchen could realistically change.</p>
+<p>A full review costs time and money. If it rarely catches unsupported claims or changes what the owner plans to do, I’d bring in specialists as needed. I can see a role for the menu specialist in deciding which dishes to pair. The two reports alone wouldn’t tell me how much the reputation specialist contributed.</p>
+</div></div></section></div></article><dialog id="screen-viewer" aria-labelledby="screen-title" aria-describedby="screen-help"><div class="viewer-bar"><div class="viewer-caption" aria-live="polite"><span class="eyebrow" id="screen-project"></span><strong id="screen-title"></strong></div><div class="viewer-actions"><button type="button" data-scale="-1" title="Zoom out" aria-label="Zoom out"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12" data-astro-cid-6addbvcs></path></svg></button><button type="button" data-fit title="Fit to screen" aria-label="Fit to screen">100%</button><button type="button" data-scale="1" title="Zoom in" aria-label="Zoom in"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M2 8h12M8 2v12" data-astro-cid-6addbvcs></path></svg></button><button type="button" class="viewer-close" aria-label="Close screen viewer" autofocus><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M3 3l10 10M13 3L3 13" data-astro-cid-6addbvcs></path></svg></button></div></div><p id="screen-help" class="ui-sr">Use the left and right arrows to change screens, plus and minus to zoom, and Shift with an arrow to pan. Escape closes the viewer.</p><div class="viewer-main"><button type="button" data-shift="-1" aria-label="Previous screen"><svg class="arrow to-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></button><div class="viewer-stage"><img alt="" draggable="false"></div><span class="eyebrow" data-position></span><button type="button" data-shift="1" aria-label="Next screen"><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></button></div><div class="viewer-foot"><span class="eyebrow" data-position></span><div class="viewer-tray" role="group" aria-label="Screen thumbnails"></div><a class="viewer-project" hidden>View project <svg class="arrow to-up-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a></div></dialog><dialog id="lightbox" aria-label="Image detail"><button class="close" aria-label="Close image" autofocus><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" data-astro-cid-6addbvcs><path d="M3 3l10 10M13 3L3 13" data-astro-cid-6addbvcs></path></svg></button><figure><div class="photo-stage"><img alt="" draggable="false"></div><figcaption aria-live="polite"></figcaption></figure><div class="photo-controls"><button type="button" aria-label="Previous image" data-delta="-1"><svg class="arrow to-left" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></button><span class="eyebrow"></span><button type="button" aria-label="Next image" data-delta="1"><svg class="arrow to-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></button><button type="button" class="magnify" aria-pressed="false">Zoom in</button></div></dialog><aside id="next-project" class="more-study" style="--paper:#f6ecd8;--ink:#72522a;--poster:cover-little-planets"><a href="little-planets.html" class="pad" data-study="little-planets"><img data-fit="1.6 1.65" src="../media/little-planets/class-orbit.webp-1920.webp" srcset="../media/little-planets/class-orbit.webp-520.webp 520w, ../media/little-planets/class-orbit.webp-1040.webp 1040w, ../media/little-planets/class-orbit.webp-1920.webp 1920w" width="1920" height="1080" alt="" loading="lazy" sizes="260px"><div><div class="eyebrow next-meta"><span>Next project</span><span>29 screens</span></div><h2>Little Planets OS</h2><p>What if a desktop organized people instead of files? Visit a universe inspired by The Little Prince and rewind the timeline to see where two people first crossed paths.</p></div><svg class="arrow to-right round" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a></aside></main><footer id="contact" class="blue-surface"><div class="contact-center"><div class="eyebrow">Get in touch</div><h2>Have a question<em>?</em></h2><div class="email-row"><a class="line-link" href="mailto:RKRK6262@163.com">RKRK6262@163.com</a><button data-copy="RKRK6262@163.com" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><span role="status" class="copy-result"></span></div><a class="line-link linkedin" href="https://www.linkedin.com/in/jerryli2005" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="arrow to-up-right" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a></div><div class="footerline"><a href="#top">Back to top <svg class="arrow to-up" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a><span>© 2027 Jerry Li</span><a href="../jerry-li-resume.pdf" download>Download résumé <svg class="arrow to-down" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M3 12h17m-7.5-7.5L20 12l-7.5 7.5"></path></svg></a></div></footer></body></html>
